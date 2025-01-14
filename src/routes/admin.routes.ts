@@ -1,0 +1,38 @@
+import express from "express";
+import { validateJwt, checkRole, validateReqBody } from "../middleware";
+import {
+  PatientController,
+  ProviderController,
+  StaffController,
+  UserController,
+} from "../controllers";
+import { createProviderSchema } from "../validations";
+import InventoryController from "../modules/manager/inventory/inventory.controller";
+import ProcurementController from "../modules/manager/procurements/procurement.controller";
+
+const providerController = new ProviderController();
+const userController = new UserController();
+const staffController = new StaffController();
+const inventoryController = new InventoryController();
+const procurementController = new ProcurementController();
+const patientController = new PatientController();
+
+const adminRouter = express.Router();
+
+adminRouter.use(validateJwt(), checkRole(["admin"]));
+
+adminRouter.post(
+  "/provider",
+  validateReqBody(createProviderSchema),
+  providerController.createProvider
+);
+
+adminRouter.get("/me", userController.getMe);
+adminRouter.get("/users", userController.getAll);
+adminRouter.get("/providers", providerController.getAll);
+adminRouter.get("/staffs", staffController.getAll);
+adminRouter.get("/inventory", inventoryController.getAll);
+adminRouter.get("/procurements", procurementController.getAll);
+adminRouter.get("/patients", patientController.getAll);
+
+export default adminRouter;

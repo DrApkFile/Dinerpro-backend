@@ -1,0 +1,69 @@
+import { IProvider } from "../interfaces";
+import { prisma } from "../database";
+
+class ProviderService {
+  public async getAllProviders(
+    skip: number,
+    limit: number
+  ): Promise<IProvider[]> {
+    return await prisma.provider.findMany({
+      skip,
+      take: limit,
+    });
+  }
+
+  public async getProviderById(id: string): Promise<IProvider> {
+    const provider = await prisma.provider.findUnique({
+      where: {
+        id,
+      },
+      include: {
+        Inventory: true,
+        Procurement: true,
+        Staffs: true,
+        StaffInvitations: true,
+        providerUsers: true,
+      },
+    });
+    return provider;
+  }
+
+  public async getProvider(filter: object): Promise<IProvider | null> {
+    const provider = await prisma.provider.findFirst({
+      where: filter,
+      include: {
+        Inventory: true,
+        Procurement: true,
+        Staffs: true,
+        StaffInvitations: true,
+        providerUsers: true,
+      },
+    });
+    return provider;
+  }
+
+  public async createProvider(data: IProvider): Promise<IProvider> {
+    return await prisma.provider.create({
+      data: {
+        ...data,
+        Inventory: {},
+        Procurement: {},
+        Staffs: {},
+        StaffInvitations: {},
+        providerUsers: {},
+      },
+    });
+  }
+
+  public async updateProvider(id: string, data: object): Promise<IProvider> {
+    const provider = await prisma.provider.update({
+      where: {
+        id,
+      },
+      data,
+    });
+    return provider;
+  }
+}
+
+export default ProviderService;

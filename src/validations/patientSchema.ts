@@ -1,0 +1,221 @@
+import Joi from "joi";
+
+export const createNewPatientSchema = Joi.object({
+  user_id: Joi.string().required(),
+  age: Joi.number().required(),
+  pulse: Joi.string().min(1).max(20).required(),
+  weight: Joi.string().min(1).max(7).required(),
+  height: Joi.string().min(1).max(7).required(),
+  systolic: Joi.string().min(1).max(10).required(),
+  diastolic: Joi.string().min(1).max(10).required(),
+  temperature: Joi.string().min(1).max(10).required(),
+  sugar_level: Joi.string().min(1).max(10),
+  insurance_provider: Joi.string().min(1).max(20),
+  insurance_number: Joi.string().min(1).max(20),
+  blood_group: Joi.string().min(1).max(20).optional(),
+  medicalHistory: Joi.array()
+    .items(
+      Joi.object({
+        hospitalized: Joi.boolean().required(),
+        doctors_care: Joi.boolean().required(),
+        administered_medication: Joi.boolean().required(),
+        allergies: Joi.array().items(Joi.string()).required(),
+        hereditary_conditions: Joi.array().items(Joi.string()).required(),
+        smoker: Joi.boolean().required(),
+        drinker: Joi.boolean().required(),
+        pregnant: Joi.boolean().required(),
+        weight_change: Joi.boolean().required(),
+        preExisiting_conditions: Joi.array().items(Joi.string()).required(),
+      })
+    )
+    .optional(),
+});
+
+export const fetchAllPatientsSchema = Joi.object({
+  provider_id: Joi.string().optional(),
+  patientName: Joi.string().allow("").optional(),
+  fromDate: Joi.string().isoDate().optional(),
+  toDate: Joi.string().isoDate().optional(),
+  status: Joi.string().valid("active", "inactive", "all").optional(),
+  page: Joi.number().integer().min(1).optional(),
+  pageSize: Joi.number().integer().min(1).max(100).optional(),
+  id: Joi.string().optional(),
+});
+
+export const FetchPatientByIdSchema = Joi.object({
+  id: Joi.string().min(24).required(),
+  patientId: Joi.string().min(24).required(),
+});
+
+export const updatePatientSchema = Joi.object({
+  age: Joi.number().optional(),
+  pulse: Joi.string().min(1).max(20).optional(),
+  weight: Joi.string().min(1).max(20).optional(),
+  height: Joi.string().min(1).max(20).optional(),
+  systolic: Joi.string().min(1).max(20).optional(),
+  diastolic: Joi.string().min(1).max(20).optional(),
+  temperature: Joi.string().min(1).max(20).optional(),
+  sugar_level: Joi.string().min(1).max(20).optional(),
+  insurance_provider: Joi.string().min(1).max(20).optional(),
+  insurance_number: Joi.string().min(1).max(20).optional(),
+  address: Joi.string().min(1).max(20).optional(),
+  blood_group: Joi.string().min(1).max(20).optional(),
+  status: Joi.string().valid("active", "inactive").optional(),
+  medicalHistory: Joi.array()
+    .items(
+      Joi.object({
+        hospitalized: Joi.boolean().optional(),
+        doctors_care: Joi.boolean().optional(),
+        administered_medication: Joi.boolean().optional(),
+        allergies: Joi.array().items(Joi.string()).optional(),
+        hereditary_conditions: Joi.array().items(Joi.string()).optional(),
+        smoker: Joi.boolean().optional(),
+        drinker: Joi.boolean().optional(),
+        pregnant: Joi.boolean().optional(),
+        weight_change: Joi.boolean().optional(),
+        preExisiting_conditions: Joi.array().items(Joi.string()).optional(),
+      })
+    )
+    .optional(),
+});
+
+export const fetchAllMedicalHistorySchema = Joi.object({
+  patient_id: Joi.string().min(24).required(),
+  page: Joi.number().integer().min(1).optional(),
+  pageSize: Joi.number().integer().min(1).max(100).optional(),
+});
+
+export const fetchMedicalHistorySchema = Joi.object({
+  patient_id: Joi.string().min(24).required(),
+  medical_history_id: Joi.string().min(24).required(),
+});
+
+export const createMedicalHistorySchema = Joi.object({
+  hospitalized: Joi.boolean().required(),
+  doctors_care: Joi.boolean().required(),
+  administered_medication: Joi.boolean().required(),
+  allergies: Joi.array().items(Joi.string()).required(),
+  hereditary_conditions: Joi.array().items(Joi.string()).required(),
+  smoker: Joi.boolean().required(),
+  drinker: Joi.boolean().required(),
+  pregnant: Joi.boolean().required(),
+  weight_change: Joi.boolean().required(),
+  preExisiting_conditions: Joi.array().items(Joi.string()).required(),
+});
+
+export const updateMedicalHistorySchema = Joi.object({
+  hospitalized: Joi.boolean().optional(),
+  doctors_care: Joi.boolean().optional(),
+  administered_medication: Joi.boolean().optional(),
+  allergies: Joi.array().items(Joi.string()).optional(),
+  hereditary_conditions: Joi.array().items(Joi.string()).optional(),
+  smoker: Joi.boolean().optional(),
+  drinker: Joi.boolean().optional(),
+  pregnant: Joi.boolean().optional(),
+  weight_change: Joi.boolean().optional(),
+  preExisiting_conditions: Joi.array().items(Joi.string()).optional(),
+});
+
+export const fetchAllNotesSchema = Joi.object({
+  patient_id: Joi.string().min(24).required(),
+  page: Joi.number().integer().min(1).optional(),
+  pageSize: Joi.number().integer().min(1).max(100).optional(),
+});
+
+export const fetchNoteSchema = Joi.object({
+  patient_id: Joi.string().min(24).required(),
+  note_id: Joi.string().min(24).required(),
+});
+
+export const createNoteSchema = Joi.object({
+  title: Joi.string().min(1).max(20).required(),
+  chief_complaints: Joi.string().min(1).max(20).required(),
+  on_investigation: Joi.string().min(1).max(20).required(),
+  diagnosis: Joi.string().min(1).max(20).required(),
+  treatment: Joi.string().min(1).max(20).required(),
+  // patient_id: Joi.string().min(24).required(),
+});
+
+export const updateNoteSchema = Joi.object({
+  title: Joi.string().min(1).max(20).optional(),
+  chief_complaints: Joi.string().min(1).max(20).optional(),
+  on_investigation: Joi.string().min(1).max(20).optional(),
+  diagnosis: Joi.string().min(1).max(20).optional(),
+  treatment: Joi.string().min(1).max(20).optional(),
+});
+
+export const fetchAllDocumentsSchema = Joi.object({
+  page: Joi.number().integer().min(1).optional(),
+  pageSize: Joi.number().integer().min(1).max(100).optional(),
+});
+
+export const createDocumentSchema = Joi.object({
+  title: Joi.string().required(),
+  description: Joi.string().required(),
+  document_upload_url: Joi.string().required(),
+});
+
+export const updateDocumentSchema = Joi.object({
+  title: Joi.string().optional(),
+  description: Joi.string().optional(),
+  document_upload_url: Joi.string().optional(),
+});
+
+export const fetchAllAppointmentsSchema = Joi.object({
+  page: Joi.number().integer().min(1).optional(),
+  pageSize: Joi.number().integer().min(1).max(100).optional(),
+});
+
+export const fetchAppointmentSchema = Joi.object({
+  appointment_id: Joi.string()
+    .pattern(/^c[a-z0-9]{24}$/)
+    .required(),
+});
+
+export const fetchAppointmentsForPatientSchema = Joi.object({
+  patient_id: Joi.string()
+    .pattern(/^c[a-z0-9]{24}$/)
+    .required(),
+});
+
+export const fetchAppointmentForPatientSchema = Joi.object({
+  patient_id: Joi.string()
+    .pattern(/^c[a-z0-9]{24}$/)
+    .required(),
+  appointment_id: Joi.string()
+    .pattern(/^c[a-z0-9]{24}$/)
+    .required(),
+});
+
+export const createAppointmentSchema = Joi.object({
+  title: Joi.string().required(),
+  description: Joi.string().required(),
+  responsible_department: Joi.string().required(),
+  frequency: Joi.string().required(),
+  start_date: Joi.string().required(),
+  start_time: Joi.string()
+    .pattern(/^([01]\d|2[0-3]):([0-5]\d)$/)
+    .required(),
+  end_date: Joi.string().required(),
+  end_time: Joi.string()
+    .pattern(/^([01]\d|2[0-3]):([0-5]\d)$/)
+    .required(),
+  type: Joi.string().required(),
+  // status: Joi.string().required(),
+  assigned_personnel: Joi.string().required(),
+  patient_id: Joi.string()
+    .pattern(/^c[a-z0-9]{24}$/)
+    .required(),
+});
+
+export const updateAppointmentSchema = Joi.object({
+  title: Joi.string().optional(),
+  description: Joi.string().optional(),
+  responsible_department: Joi.string().optional(),
+  frequency: Joi.string().optional(),
+  start_date: Joi.date().optional(),
+  end_date: Joi.date().optional(),
+  type: Joi.string().optional(),
+  status: Joi.string().optional(),
+  assigned_personnel: Joi.string().optional(),
+});

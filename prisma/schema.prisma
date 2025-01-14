@@ -1,0 +1,394 @@
+generator client {
+  provider        = "prisma-client-js"
+  previewFeatures = ["multiSchema"]
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+  schemas  = ["Provider", "Patient", "Inventory", "Employee", "Vendor", "User"]
+}
+
+model Role {
+  id   String @id @unique @default(cuid())
+  name String @unique @default("user")
+
+  users User[] @relation("UserRoles")
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@schema("User")
+}
+
+model User {
+  id String @id @unique @default(cuid())
+
+  first_name        String
+  last_name         String
+  email             String    @unique
+  password          String
+  address           String?
+  phone_number      String?
+  date_of_birth     DateTime  @db.Date
+  gender            String
+  refreshTokens     String[]
+  roles             Role[]    @relation("UserRoles")
+  resetToken        String?
+  resetTokenExpires DateTime?
+
+  Patient   Patient?
+  Staff     Staff?
+  providers Provider[]
+
+  providerUsers ProviderUsers[]
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@schema("User")
+}
+
+model Provider {
+  id                 String       @id @unique @default(cuid())
+  provider_name      String       @unique
+  provider_type      ProviderType
+  provider_address   String
+  medical_license_id String       @unique
+
+  user_id String
+  User    User   @relation(fields: [user_id], references: [id])
+
+  Staffs       Staff[]
+  Patients     Patient[]
+  Appointments Appointment[]
+  Inventory    Inventory[]
+  Procurement  Procurement[]
+
+  providerUsers    ProviderUsers[]
+  StaffInvitations StaffInvitation[]
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@schema("Provider")
+}
+
+model ProviderUsers {
+  id String @id @unique @default(cuid())
+
+  user_id     String
+  provider_id String
+
+  user     User     @relation(fields: [user_id], references: [id])
+  provider Provider @relation(fields: [provider_id], references: [id])
+
+  @@unique([user_id, provider_id])
+  @@schema("Provider")
+}
+
+model StaffInvitation {
+  id String @id @unique @default(cuid())
+
+  email       String
+  is_user     Boolean
+  provider_id String
+  Provider    Provider @relation(fields: [provider_id], references: [id])
+
+  status      InviteStatus @default(pending)
+  invitedAt   DateTime     @default(now())
+  respondedAt DateTime?
+
+  @@schema("Provider")
+}
+
+model Staff {
+  staff_id       String    @id @unique @default(cuid())
+  start_date     DateTime
+  engagement_end DateTime?
+
+  provider_id String
+  Provider    Provider @relation(fields: [provider_id], references: [id])
+  user_id     String   @unique
+  User        User     @relation(fields: [user_id], references: [id])
+
+  Appointment Appointment[]
+  Attendance  Attendance[]
+  Leave       Leave[]
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@schema("Provider")
+}
+
+model Attendance {
+  attendance_id   String   @id @unique @default(cuid())
+  attendance_date String
+  check_in_time   DateTime
+  check_out_time  DateTime
+  status          Status
+
+  staff_id String
+  Staff    Staff  @relation(fields: [staff_id], references: [staff_id])
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@schema("Provider")
+}
+
+model Leave {
+  leave_id String @id @unique @default(cuid())
+
+  start_date      DateTime
+  end_date        DateTime
+  leave_type      LeaveType
+  approval_status ApprovalStatus
+
+  staff_id String
+  Staff    Staff  @relation(fields: [staff_id], references: [staff_id])
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@schema("Provider")
+}
+
+model Patient {
+  patient_id         String        @id @unique @default(cuid())
+  national_id        String?
+  age                Int
+  pulse              String
+  weight             String
+  height             String
+  systolic           String
+  diastolic          String
+  temperature        String
+  sugar_level        String
+  insurance_provider String
+  insurance_number   String
+  blood_group        String
+  status             PatientStatus @default(active)
+
+  user_id String @unique
+  User    User   @relation(fields: [user_id], references: [id])
+
+  provider_id String
+  Provider    Provider @relation(fields: [provider_id], references: [id])
+
+  Appointments   Appointment[]
+  Prescriptions  Prescription[]
+  MedicalHistory MedicalHistory[]
+  Notes          Notes[]
+  Documents      Documents[]
+  Invoice        Invoice[]
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@schema("Patient")
+}
+
+model MedicalHistory {
+  medical_history_id      String   @id @unique @default(cuid())
+  hospitalized            Boolean
+  doctors_care            Boolean
+  administered_medication Boolean
+  allergies               String[]
+  hereditary_conditions   String[]
+  smoker                  Boolean
+  drinker                 Boolean
+  pregnant                Boolean
+  weight_change           Boolean
+  preExisiting_conditions String[]
+
+  patient_id String
+  Patient    Patient @relation(fields: [patient_id], references: [patient_id])
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@schema("Patient")
+}
+
+model Notes {
+  note_id          String @id @unique @default(cuid())
+  title            String
+  chief_complaints String
+  on_investigation String
+  diagnosis        String
+  treatment        String
+
+  patient_id String
+  Patient    Patient @relation(fields: [patient_id], references: [patient_id])
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@schema("Patient")
+}
+
+model Documents {
+  document_id         String @id @unique @default(cuid())
+  title               String
+  description         String
+  document_upload_url String
+
+  patient_id String
+  Patient    Patient @relation(fields: [patient_id], references: [patient_id])
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@schema("Patient")
+}
+
+model Invoice {
+  invoice_id  String   @id @unique @default(cuid())
+  description String
+  department  String
+  amount      String
+  due_date    DateTime
+
+  patient_id String
+  Patient    Patient @relation(fields: [patient_id], references: [patient_id])
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@schema("Patient")
+}
+
+model Appointment {
+  appointment_id         String        @id @unique @default(cuid())
+  title                  String
+  description            String
+  responsible_department String
+  frequency              String
+  start_date             DateTime
+  end_date               DateTime
+  type                   String
+  status                 PatientStatus @default(active)
+
+  assigned_personnel String
+  Staff              Staff?   @relation(fields: [assigned_personnel], references: [staff_id])
+  provider_id        String
+  Provider           Provider @relation(fields: [provider_id], references: [id])
+  patient_id         String
+  Patient            Patient  @relation(fields: [patient_id], references: [patient_id])
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@schema("Patient")
+}
+
+model Prescription {
+  prescription_id String @id @unique @default(cuid())
+  medication      String
+  dosage          String
+
+  patient_id String
+  Patient    Patient @relation(fields: [patient_id], references: [patient_id])
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@schema("Patient")
+}
+
+model Inventory {
+  id           String @id @unique @default(cuid())
+  inventory_id String @unique
+
+  itemName             String
+  category             String
+  brand                String
+  dosageStrengthNumber Int
+  dosageStrengthUnit   String
+  quantity             Int
+  price                Int
+  alert                Boolean @default(true)
+  alertQuantity        Int?
+  // status               Status  @default(available)
+
+  provider_id String
+  Provider    Provider @relation(fields: [provider_id], references: [id])
+
+  createdAt   DateTime      @default(now())
+  updatedAt   DateTime      @updatedAt
+  Procurement Procurement[]
+
+  @@unique([provider_id, itemName, brand])
+  @@schema("Inventory")
+}
+
+model Procurement {
+  id           String    @id @unique @default(cuid())
+  inventory_id String
+  Inventory    Inventory @relation(fields: [inventory_id], references: [inventory_id])
+
+  itemName       String
+  brand          String
+  quantityNumber Int
+  quantityUnit   String
+
+  provider_id String
+  Provider    Provider @relation(fields: [provider_id], references: [id])
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@schema("Inventory")
+}
+
+enum ProviderType {
+  hospital
+  lab
+  HMO
+  pharmacy
+
+  @@schema("Provider")
+}
+
+enum Status {
+  present
+  absent
+  on_leave
+
+  @@schema("Provider")
+}
+
+enum LeaveType {
+  sick
+  vacation
+  maternity
+  paternity
+  personal
+
+  @@schema("Provider")
+}
+
+enum ApprovalStatus {
+  approved
+  pending
+  rejected
+
+  @@schema("Provider")
+}
+
+enum InviteStatus {
+  pending
+  accept
+  reject
+
+  @@schema("Provider")
+}
+
+enum PatientStatus {
+  active
+  inactive
+
+  @@schema("Patient")
+}
