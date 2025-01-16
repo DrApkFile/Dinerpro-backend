@@ -6,7 +6,6 @@ logs/
 coverage/
 .yarn/
 notes/
-*.json
 old.schema.prisma
 prisma/subschemas
 httpLogger.ts
