@@ -4,7 +4,13 @@
   "description": "The Pharmacy Management System (PMS) API provides access to various functionalities for managing Pharmacies such as authentication, inventories, inbounds, patients records, etc. To use this API, you need to authenticate and then perform CRUD and other operations on different resources.",
   "main": "index.js",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "start": "node dist/server.js",
+    "start:dev": "tsc-watch --onSuccess \"ts-node ./src/server.ts\"",
+    "build": "tsc",
+    "migration:update": "npx prisma db push",
+    "migration:generate": "npx prisma generate",
+    "prisma:studio": "npx prisma studio"
   },
   "keywords": [],
   "author": "",
