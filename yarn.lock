@@ -1353,7 +1353,7 @@ ts-node@^10.9.1:
     v8-compile-cache-lib "^3.0.1"
     yn "3.1.1"
 
-tsc-watch@^6.0.4:
+tsc-watch@^6.2.1:
   version "6.2.1"
   resolved "https://registry.npmjs.org/tsc-watch/-/tsc-watch-6.2.1.tgz"
   integrity sha512-GLwdz5Dy9K3sVm3RzgkLcyDpl5cvU9HEcE1A3gf5rqEwlUe7gDLxNCgcuNEw3zoKOiegMo3LnbF1t6HLqxhrSA==
