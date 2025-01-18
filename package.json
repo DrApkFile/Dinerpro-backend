@@ -10,6 +10,7 @@
     "build": "tsc",
     "migration:update": "npx prisma db push",
     "migration:generate": "npx prisma generate",
+    "seed": "ts-node prisma/seed.ts",
     "prisma:studio": "npx prisma studio"
   },
   "keywords": [],

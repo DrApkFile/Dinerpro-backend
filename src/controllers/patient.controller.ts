@@ -81,13 +81,11 @@ class PatientController {
     next: NextFunction
   ): Promise<Response> => {
     try {
-      const provider = await this.provider.getProvider({
-        user_id: req.user.id,
-      });
+      const provider = await this.provider.getProvider({});
       if (!provider) throw new BadRequestError(`Invalid request!`);
 
       const existingPatient = await this.service.getPatient({
-        user_id: req.body.user_id,
+        patient_fullname: `${req.user.first_name} ${req.user.last_name}`,
       });
       if (existingPatient) throw new ConflictError(`Patient already exists!`);
 

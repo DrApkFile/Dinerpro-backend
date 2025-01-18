@@ -43,7 +43,7 @@ const patientRouter = express.Router();
 
 patientRouter.use(
   validateJwt(),
-  checkRole(["provider"]),
+  checkRole(["provider", "admin"]),
   checkProviderType("hospital")
 );
 

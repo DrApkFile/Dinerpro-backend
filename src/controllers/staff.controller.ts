@@ -180,9 +180,9 @@ class StaffController {
       const user = await this.user.getUser({ email });
       if (!user) throw new NotFoundError(`User not found!`);
 
-      const existingStaff = await this.service.getStaff({ user_id: user.id });
-      if (existingStaff)
-        throw new ConflictError(`This user is already a staff!`);
+      // const existingStaff = await this.service.getStaff({ user_id: user.id });
+      // if (existingStaff)
+      //   throw new ConflictError(`This user is already a staff!`);
 
       const provider = await this.provider.getProvider({
         user_id: req.user.id,

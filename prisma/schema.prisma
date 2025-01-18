@@ -37,14 +37,15 @@ model User {
   resetToken        String?
   resetTokenExpires DateTime?
 
-  Patient   Patient?
+  Patient   Patient?   @relation(fields: [patientPatient_id], references: [patient_id])
   Staff     Staff?
   providers Provider[]
 
   providerUsers ProviderUsers[]
 
-  createdAt DateTime @default(now())
-  updatedAt DateTime @updatedAt
+  createdAt         DateTime @default(now())
+  updatedAt         DateTime @updatedAt
+  patientPatient_id String?
 
   @@schema("User")
 }
@@ -158,6 +159,9 @@ model Leave {
 model Patient {
   patient_id         String        @id @unique @default(cuid())
   national_id        String?
+  patient_fullname   String
+  patient_contact    String
+  gender             Gender
   age                Int
   pulse              String
   weight             String
@@ -171,9 +175,6 @@ model Patient {
   blood_group        String
   status             PatientStatus @default(active)
 
-  user_id String @unique
-  User    User   @relation(fields: [user_id], references: [id])
-
   provider_id String
   Provider    Provider @relation(fields: [provider_id], references: [id])
 
@@ -186,6 +187,7 @@ model Patient {
 
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
+  User      User[]
 
   @@schema("Patient")
 }
@@ -350,6 +352,13 @@ enum ProviderType {
   pharmacy
 
   @@schema("Provider")
+}
+
+enum Gender {
+  male
+  female
+
+  @@schema("Patient")
 }
 
 enum Status {

@@ -4,6 +4,9 @@ import { PatientStatus } from "@prisma/client";
 export interface IPatient {
   patient_id?: string;
   national_id?: string;
+  patient_fullname: string;
+  patient_contact: string;
+  gender: "male" | "female";
   age: number;
   pulse: string;
   weight: string;
@@ -22,7 +25,7 @@ export interface IPatient {
   notes?: INotes[];
   // prescriptions?: IPrescriptions[];
   // invoice?: string[];
-  user_id: string;
+  // user_id: string;
   provider_id: string;
 }
 

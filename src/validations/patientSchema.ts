@@ -1,7 +1,9 @@
 import Joi from "joi";
 
 export const createNewPatientSchema = Joi.object({
-  user_id: Joi.string().required(),
+  patient_fullname: Joi.string().required(),
+  patient_contact: Joi.string().required(),
+  gender: Joi.string().valid("male", "female").required(),
   age: Joi.number().required(),
   pulse: Joi.string().min(1).max(20).required(),
   weight: Joi.string().min(1).max(7).required(),
