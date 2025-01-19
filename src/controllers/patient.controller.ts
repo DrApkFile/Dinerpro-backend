@@ -52,6 +52,7 @@ class PatientController {
       const patients = await this.service.getPatients(offsetValue, limitValue, {
         provider_id: provider.id,
       });
+
       return res.status(200).json({ status: "success", data: patients });
     } catch (error: any) {
       next(error);
@@ -81,7 +82,10 @@ class PatientController {
     next: NextFunction
   ): Promise<Response> => {
     try {
-      const provider = await this.provider.getProvider({});
+      const provider = await this.provider.getProvider({
+        user_id: req.user.id,
+      });
+
       if (!provider) throw new BadRequestError(`Invalid request!`);
 
       const existingPatient = await this.service.getPatient({
