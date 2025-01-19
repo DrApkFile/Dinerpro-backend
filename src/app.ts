@@ -30,19 +30,8 @@ export default async (app: Application) => {
   // Log to console using morgan if app is in development
   if (process.env.ENV === "development") app.use(morgan("dev"));
 
-  // CORS
-  app.use(
-    cors({
-      origin: [
-        "http://localhost:5173",
-        "http://localhost:3000",
-        "https://moonlit-ganache-9c94d4.netlify.app",
-        "https://priscrption-pharmanager.vercel.app",
-        "https://pharmanager-new-pi.vercel.app"
-      ],
-      credentials: true,
-    })
-  );
+  app.use(cors());
+
   app.use(helmet());
 
   // Request body parser
