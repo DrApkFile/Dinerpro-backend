@@ -11,6 +11,7 @@
     "migration:update": "npx prisma db push",
     "migration:generate": "npx prisma generate",
     "seed": "ts-node prisma/seed.ts",
+    "seed:prod": "node dist/prisma/seed.js",
     "prisma:studio": "npx prisma studio"
   },
   "keywords": [],
