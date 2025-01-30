@@ -68,15 +68,18 @@ class InventoryService {
     return product;
   }
 
-  public async deleteProduct(
-    provider_id: string,
-    id: string
-  ): Promise<void> {
-    await prisma.inventory.delete({
+  public async deleteProduct(provider_id: string, id: string): Promise<void> {
+    const existingInventory = await prisma.inventory.findFirst({
       where: { provider_id, id },
     });
-    if (!id)
+
+    if (!existingInventory) {
       throw new NotFoundError("Inventory not found with provided ID");
+    }
+
+    await prisma.inventory.delete({
+      where: { id },
+    });
   }
 
   public async deleteManyProducts(filter: object): Promise<void> {
