@@ -1,5 +1,11 @@
-import { sendEmail } from "./email";
 import { generateInventoryID } from "./generateProductID";
 import { signJWT, verifyJWT } from "./jwt";
 
-export { sendEmail, signJWT, verifyJWT, generateInventoryID };
+const capitalizeEachWord = (str: string) => {
+  return str
+    .split(" ")
+    .map((word) => word.charAt(0).toUpperCase() + word.slice(1))
+    .join(" ");
+};
+
+export { signJWT, verifyJWT, generateInventoryID, capitalizeEachWord };

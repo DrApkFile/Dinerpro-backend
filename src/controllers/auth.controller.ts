@@ -37,7 +37,11 @@ class AuthController {
         gender
       );
 
-      return res.status(201).json({ status: "success", data: user });
+      return res.status(201).json({
+        status: "success",
+        message: "User successfully registered.",
+        data: user,
+      });
     } catch (err: any) {
       next(err);
     }
@@ -63,6 +67,7 @@ class AuthController {
         .status(200)
         .json({
           status: "success",
+          message: "Login successful. Access token generated.",
           data,
         });
     } catch (err: any) {
@@ -90,6 +95,7 @@ class AuthController {
         provider_address,
         medical_license_id,
       } = req.body;
+
       const data = await this.service.registerProvider(
         first_name,
         last_name,
@@ -105,7 +111,11 @@ class AuthController {
         medical_license_id
       );
 
-      return res.status(201).json({ status: "success", data });
+      return res.status(201).json({
+        status: "success",
+        message: "Provider successfully registered.",
+        data,
+      });
     } catch (err: any) {
       next(err);
     }
@@ -119,7 +129,11 @@ class AuthController {
     try {
       const refreshToken = req.cookies.jwt;
       const accessToken = await this.service.refreshToken(refreshToken);
-      res.status(200).json(accessToken);
+      res.status(200).json({
+        status: "success",
+        message: "Access token refreshed successfully.",
+        accessToken,
+      });
     } catch (err: any) {
       next(err);
     }
@@ -133,7 +147,10 @@ class AuthController {
     try {
       const { email } = req.body;
       await this.service.forgotPassword(email);
-      res.status(200).json({ status: "success", message: "Reset link sent" });
+      res.status(200).json({
+        status: "success",
+        message: "Password reset link has been sent to your email.",
+      });
     } catch (err: any) {
       next(err);
     }
@@ -148,7 +165,10 @@ class AuthController {
       const { token } = req.params;
       const { password } = req.body;
       await this.service.resetPassword(token, password);
-      res.status(200).json({ status: "success", message: "Password reset" });
+      res.status(200).json({
+        status: "success",
+        message: "Your password has been successfully reset.",
+      });
     } catch (err: any) {
       next(err);
     }

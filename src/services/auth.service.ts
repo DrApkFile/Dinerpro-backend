@@ -8,7 +8,7 @@ import {
   REFRESH_TOKEN_EXPIRY,
   REFRESH_TOKEN_SECRET,
 } from "../config";
-import { sendEmail, signJWT, verifyJWT } from "../utils";
+import { signJWT, verifyJWT } from "../utils";
 import {
   ConflictError,
   ForbiddenError,
@@ -22,6 +22,11 @@ import { TokenData } from "../types";
 import { assignRole } from "../middleware";
 import { ProviderType } from "@prisma/client";
 import ProviderService from "./provider.service";
+import {
+  sendForgotPasswordEmail,
+  sendPasswordResetSuccessful,
+} from "../utils/email";
+// import { sendForgotPasswordEmail } from "../utils/email";
 
 class AuthService {
   user: UserService;
@@ -69,15 +74,30 @@ class AuthService {
   public async login(
     email: string,
     password: string
-  ): Promise<{ data: object; accessToken: string; refreshToken: string }> {
+  ): Promise<{
+    success: boolean;
+    message: string;
+    data?: object;
+    accessToken?: string;
+    refreshToken?: string;
+  }> {
+    // Check if user exists
     const user = await this.user.getUser({ email });
 
-    if (!user || !(await argon.verify(user.password, password))) {
-      throw new UnauthorizedError(`Incorrect email or password!`);
+    if (!user) {
+      throw new UnauthorizedError(`User with email ${email} does not exist!`);
     }
 
+    // Verify password
+    const isPasswordValid = await argon.verify(user.password, password);
+    if (!isPasswordValid) {
+      throw new UnauthorizedError(`Incorrect password! Please try again.`);
+    }
+
+    // Generate access & refresh tokens
     const { refreshToken, accessToken } = this.signTokens(user);
 
+    // Store refresh token
     user.refreshTokens = user.refreshTokens || [];
     user.refreshTokens.push(refreshToken);
 
@@ -86,7 +106,15 @@ class AuthService {
     });
 
     return {
-      data: { ...user, password: undefined, refreshTokens: undefined },
+      success: true,
+      message: "Login successful!",
+      data: {
+        id: user.id,
+        firstName: user.first_name,
+        lastName: user.last_name,
+        email: user.email,
+        role: user.roles, // Include user role
+      },
       accessToken,
       refreshToken,
     };
@@ -199,7 +227,7 @@ class AuthService {
       .createHash("sha256")
       .update(resetToken)
       .digest("hex");
-    const resetTokenExpires = new Date(Date.now() + 900);
+    const resetTokenExpires = new Date(Date.now() + 5 * 60 * 1000);
 
     await this.user.updateUser(user.id, {
       resetToken: hashedToken,
@@ -207,15 +235,11 @@ class AuthService {
     });
 
     const resetURL = `${CLIENT_URL}/auth/reset-password/${resetToken}`;
-    const placeholders = {
-      "{{ user_name }}": `${user.first_name} ${user.last_name}`,
-      "{{ reset_url }}": resetURL,
-    };
-    await sendEmail(
+
+    await sendForgotPasswordEmail(
       email,
-      "resetPassword",
-      "Password Reset Request",
-      placeholders
+      `${user.last_name} ${user.first_name}`,
+      resetURL
     );
   }
 
@@ -234,6 +258,10 @@ class AuthService {
     });
     if (!user) throw new NotFoundError(`Invalid or expired reset token!`);
 
+    await sendPasswordResetSuccessful(
+      user.email,
+      `${user.last_name} ${user.first_name}`
+    );
     const hashedPassword = await argon.hash(password);
     await this.user.updateUser(user.id, {
       password: hashedPassword,

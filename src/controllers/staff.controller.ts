@@ -2,7 +2,7 @@ import { NextFunction, Response } from "express";
 import { ProtectedRequest } from "../types";
 import { ProviderService, StaffService, UserService } from "../services";
 import { BadRequestError, ConflictError, NotFoundError } from "../exceptions";
-import { sendEmail } from "../utils";
+// import { sendEmail } from "../utils";
 import { assignRole } from "../middleware";
 import { CLIENT_URL } from "../config";
 
@@ -113,13 +113,13 @@ class StaffController {
         };
       }
 
-      await sendEmail(
-        email,
-        "inviteStaff",
-        `Invitation to join ${provider.provider_name}`,
-        placeholders,
-        "Staff Invite"
-      );
+      // await sendEmail(
+      //   email,
+      //   "inviteStaff",
+      //   `Invitation to join ${provider.provider_name}`,
+      //   placeholders,
+      //   "Staff Invite"
+      // );
 
       return res
         .status(200)

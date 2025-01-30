@@ -22,10 +22,10 @@ if (ENV === "production") {
   EMAIL_PORT = process.env.EMAIL_PORT_PROD;
 } else {
   EMAIL_USER = process.env.EMAIL_USER_DEV;
-  EMAIL_ADDRESS = process.env.DEV_EMAIL_ADDRESS;
-  EMAIL_PASSWORD = process.env.DEV_EMAIL_PASSWORD;
-  EMAIL_HOST = process.env.DEV_EMAIL_HOST;
-  EMAIL_PORT = process.env.DEV_EMAIL_PORT;
+  EMAIL_ADDRESS = process.env.EMAIL_ADDRESS_DEV;
+  EMAIL_PASSWORD = process.env.EMAIL_PASSWORD_DEV;
+  EMAIL_HOST = process.env.EMAIL_HOST_DEV;
+  EMAIL_PORT = process.env.EMAIL_PORT_DEV;
 }
 
 export {

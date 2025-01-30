@@ -5,7 +5,7 @@ const router = express.Router();
 router.get("/", (req: Request, res: Response) => {
   const healthcheck = {
     uptime: process.uptime(),
-    message: "OK",
+    message: "Pharma Server Active",
     timestamp: Date.now(),
   };
   try {

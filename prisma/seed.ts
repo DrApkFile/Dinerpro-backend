@@ -21,9 +21,16 @@ async function main() {
     });
   }
 
+  // Fetch the admin role AFTER seeding to ensure it exists
+  const adminRole = await prisma.role.findUnique({ where: { name: "admin" } });
+
+  if (!adminRole) {
+    console.error("Admin role not found. Seeding failed.");
+    process.exit(1);
+  }
+
   // Create superadmin user
   const superadminPassword = await argon2.hash("superadminpassword");
-  const adminRole = await prisma.role.findUnique({ where: { name: "admin" } });
 
   await prisma.user.upsert({
     where: { email: "superadmin@example.com" },
@@ -36,18 +43,17 @@ async function main() {
       date_of_birth: new Date("1970-01-01"),
       gender: "male",
       roles: {
-        connect: { id: adminRole?.id },
+        connect: { id: adminRole.id },
       },
     },
   });
+
+  console.log("Seeding completed successfully.");
 }
 
 main()
-  .then(() => {
-    console.log("Seeding completed.");
-  })
   .catch((e) => {
-    console.error(e);
+    console.error("Error seeding database:", e);
     process.exit(1);
   })
   .finally(async () => {
