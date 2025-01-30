@@ -30,9 +30,19 @@ export const updateProductSchema = Joi.object({
 });
 
 export const createProcurementSchema = Joi.object({
-  inventory_id: Joi.string().optional(),
   itemName: Joi.string().required(),
+  category: Joi.string().required(),
   brand: Joi.string().required(),
+  dosageStrengthNumber: Joi.number().required(),
+  dosageStrengthUnit: Joi.string().required(),
+  quantity: Joi.number().required(),
+  price: Joi.number().required(),
+  alert: Joi.boolean().required(),
+  alertQuantity: Joi.number().when("alert", {
+    is: true,
+    then: Joi.required(),
+    otherwise: Joi.optional(),
+  }),
   quantityNumber: Joi.number().required(),
   quantityUnit: Joi.string().required(),
 });

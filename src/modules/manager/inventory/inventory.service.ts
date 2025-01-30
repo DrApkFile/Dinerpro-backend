@@ -48,7 +48,10 @@ class InventoryService {
 
   public async createProduct(data: IInventory): Promise<IInventory> {
     return await prisma.inventory.create({
-      data,
+      data: {
+        ...data,
+        quantity: data.quantity,
+      },
     });
   }
 

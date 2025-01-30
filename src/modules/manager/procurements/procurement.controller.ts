@@ -1,13 +1,19 @@
 import { Response, NextFunction } from "express";
-import { BadRequestError, NotFoundError } from "../../../exceptions";
+import {
+  BadRequestError,
+  ConflictError,
+  NotFoundError,
+} from "../../../exceptions";
 import { ProtectedRequest } from "../../../types";
 import ProcurementService from "./procurement.service";
 import InventoryService from "../inventory/inventory.service";
 import { ProviderService } from "../../../services";
+import { generateInventoryID } from "../../../utils";
+import { Prisma } from "@prisma/client";
 
 class ProcurementController {
   service: ProcurementService;
-  inventory: InventoryService;
+  private inventory: InventoryService;
   private provider: ProviderService;
 
   constructor() {
@@ -123,19 +129,82 @@ class ProcurementController {
     next: NextFunction
   ): Promise<Response> => {
     try {
+      const user = req.user.id;
       const provider = await this.provider.getProvider({
-        user_id: req.user.id,
+        user_id: user,
       });
-      if (!provider) throw new BadRequestError(`Invalid id!`);
+      if (!provider)
+        return res
+          .status(404)
+          .json({ status: "failed", message: "Provider not found!" });
+
+      const {
+        itemName,
+        brand,
+        quantity,
+        category,
+        dosageStrengthNumber,
+        dosageStrengthUnit,
+        alert,
+        price,
+        alertQuantity,
+        quantityUnit,
+        quantityNumber,
+      } = req.body;
+
+      const productExists = await this.inventory.whereOne({
+        provider_id: provider.id,
+        itemName,
+        brand,
+      });
+
+      if (productExists)
+        return res.status(409).json({
+          status: "failed",
+          message: `The product with the name '${itemName}' and brand '${brand}' already exists in your inventory!`,
+        });
+
+      const newInventoryId = generateInventoryID(itemName);
+
+      const product = await this.inventory.createProduct({
+        provider_id: provider.id,
+        inventory_id: newInventoryId,
+        quantity,
+        category,
+        dosageStrengthNumber,
+        dosageStrengthUnit,
+        alert,
+        price,
+        alertQuantity,
+        brand,
+        itemName,
+      });
 
       const procurement = await this.service.createProcurement({
         provider_id: provider.id,
-        ...req.body,
+        itemName: product.itemName,
+        brand: product.brand,
+        inventory_id: product.inventory_id,
+        quantityNumber,
+        quantityUnit,
       });
 
       return res.status(201).json({ status: "success", data: procurement });
     } catch (err: any) {
-      next(err);
+      console.error("Error creating procurement:", err);
+
+      if (err instanceof Prisma.PrismaClientValidationError) {
+        return res.status(400).json({
+          status: "failed",
+          message: "Invalid data format. Please check your request payload.",
+          details: err.message,
+        });
+      }
+
+      return res.status(500).json({
+        status: "failed",
+        message: "An unexpected error occurred. Please try again later.",
+      });
     }
   };
 
