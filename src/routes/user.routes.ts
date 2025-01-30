@@ -11,7 +11,10 @@ userRouter.use(validateJwt(), checkRole(["user"]));
 userRouter.get("/me", userController.getMe);
 userRouter.get("/:id", userController.getUserById);
 // userRouter.get("/email/:email", userController.getUser);
-userRouter.patch("/:id", userController.updateUser);
-userRouter.post("/acceptInvite/:invite_id/:status", staffController.acceptInvite);
+userRouter.patch("/:id/update-user", userController.updateUser);
+userRouter.post(
+  "/acceptInvite/:invite_id/:status",
+  staffController.acceptInvite
+);
 
 export default userRouter;

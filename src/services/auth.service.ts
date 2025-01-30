@@ -88,6 +88,11 @@ class AuthService {
       throw new UnauthorizedError(`User with email ${email} does not exist!`);
     }
 
+    // Ensure password hash is valid
+    if (!user.password || typeof user.password !== "string") {
+      throw new UnauthorizedError("Invalid password stored in database.");
+    }
+
     // Verify password
     const isPasswordValid = await argon.verify(user.password, password);
     if (!isPasswordValid) {
@@ -113,7 +118,7 @@ class AuthService {
         firstName: user.first_name,
         lastName: user.last_name,
         email: user.email,
-        role: user.roles, // Include user role
+        role: user.roles.map((role: { name: string }) => role.name),
       },
       accessToken,
       refreshToken,

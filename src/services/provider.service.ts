@@ -29,17 +29,26 @@ class ProviderService {
   }
 
   public async getProvider(filter: object): Promise<IProvider | null> {
-    const provider = await prisma.provider.findFirst({
-      where: filter,
-      include: {
-        Inventory: true,
-        Procurement: true,
-        Staffs: true,
-        StaffInvitations: true,
-        providerUsers: true,
-      },
-    });
-    return provider;
+    try {
+      const provider = await prisma.provider.findFirst({
+        where: filter,
+        include: {
+          Inventory: true,
+          Procurement: true,
+          Staffs: true,
+          StaffInvitations: true,
+          providerUsers: true,
+        },
+      });
+
+      if (!provider) {
+        throw new Error("Provider not found");
+      }
+
+      return provider;
+    } catch (error) {
+      throw new Error(`Failed to fetch provider: ${error.message}`);
+    }
   }
 
   public async createProvider(data: IProvider): Promise<IProvider> {
@@ -56,13 +65,24 @@ class ProviderService {
   }
 
   public async updateProvider(id: string, data: object): Promise<IProvider> {
-    const provider = await prisma.provider.update({
-      where: {
-        id,
-      },
-      data,
-    });
-    return provider;
+    try {
+      const existingProvider = await prisma.provider.findUnique({
+        where: { id },
+      });
+
+      if (!existingProvider) {
+        throw new Error(`Provider with ID ${id} not found`);
+      }
+
+      const updatedProvider = await prisma.provider.update({
+        where: { id },
+        data,
+      });
+
+      return updatedProvider;
+    } catch (error) {
+      throw new Error(`Failed to update provider: ${error.message}`);
+    }
   }
 }
 

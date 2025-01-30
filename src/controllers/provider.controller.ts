@@ -121,22 +121,24 @@ class ProviderController {
     next: NextFunction
   ): Promise<Response> => {
     try {
-      const provider = await this.service.getProvider({
-        user_id: req.user.id,
-      });
-      if (!provider) throw new BadRequestError(`Invalid id!`);
-
       const providerId = req.params.id;
-      if (!providerId) throw new BadRequestError("No id provided");
 
-      const updateProvider = await this.service.updateProvider(providerId, {
+      // Validate providerId
+      if (!providerId) throw new BadRequestError("No provider ID provided");
+
+      // Get the provider from the database
+      const provider = await this.service.getProvider({ id: providerId });
+      if (!provider) throw new BadRequestError("Provider not found");
+
+      // Update the provider with the new data
+      const updatedProvider = await this.service.updateProvider(providerId, {
         ...req.body,
         updatedAt: new Date(),
       });
 
-      return res.status(200).json({ status: "success", data: updateProvider });
+      return res.status(200).json({ status: "success", data: updatedProvider });
     } catch (err: any) {
-      next(err);
+      next(err); // Pass the error to the global error handler
     }
   };
 }

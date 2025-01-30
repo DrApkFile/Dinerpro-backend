@@ -242,6 +242,62 @@ const sendPasswordResetSuccessful = async (email: string, fullName: string) => {
 
   await sendEmail(email, subject, html);
 };
+const sendStaffInvitationEmail = async (
+  email: string,
+  provider_name: string,
+  fullName: string = "User",
+  invite_link: string
+) => {
+  const subject = `You Have Been Invited to Join ${provider_name}!`;
+  const supportEmail = `support@${provider_name
+    .toLowerCase()
+    .replace(/\s+/g, "")}.com`;
+  const html = `<!DOCTYPE html>
+  
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Invitation to Join ${provider_name} as a Staff</title>
+  </head>
+  <body style="font-family: Arial, sans-serif; background-color: #f7f7f7; margin: 0; padding: 0;">
+    <div style="max-width: 600px; margin: 20px auto; background-color: #ffffff; border-radius: 8px; overflow: hidden; border: 1px solid #e0e0e0;">
+      <div style="background-color: #009fe3; color: #ffffff; text-align: center; padding: 20px 10px;">
+        <img src="https://res.cloudinary.com/dvhkxu7sm/image/upload/v1738187595/Layer_1_clgccn.png" alt="${provider_name} Logo" style="max-width: 150px;" />
+        <h2 style="margin-top: 1rem;">You Have Been Invited to Join ${provider_name}!</h2>
+      </div>
+      <div style="padding: 20px; color: #333333;">
+        <h1 style="font-size: 24px; color: #009fe3;">Welcome to ${provider_name}</h1>
+        <p style="font-size: 16px; line-height: 1.5;">Hi ${fullName},</p>
+        <p style="font-size: 16px; line-height: 1.5;">
+          We’re excited to inform you that you’ve been invited to join ${provider_name} as a staff member. We believe your skills and experience will be a great addition to our team.
+        </p>
+        <p style="font-size: 16px; line-height: 1.5;">
+          To accept the invitation, please click the link below:
+        </p>
+        <p style="font-size: 16px; line-height: 1.5;">
+          <a href="${invite_link}" style="color: #009fe3; text-decoration: none;">Accept Invitation</a>
+        </p>
+        <p style="font-size: 16px; line-height: 1.5;">
+          If you have any questions or need assistance, feel free to reach out to our support team at <a href="mailto:${supportEmail}" style="color: #009fe3;">${supportEmail}</a>.
+        </p>
+        <p style="font-size: 16px; line-height: 1.5;">Thank you for considering joining ${provider_name}!</p>
+        <p style="font-size: 16px; line-height: 1.5;">Best regards,<br />The ${provider_name} Team</p>
+      </div>
+      <div style="background-color: #f7f7f7; color: #999999; text-align: center; padding: 10px 20px; font-size: 12px;">
+        <p style="margin: 0;">&copy; ${new Date().getFullYear()} ${provider_name}. All rights reserved.</p>
+        <p style="margin: 0;">
+          <a href="" style="color: #009fe3; text-decoration: none;">Terms of Service</a> |
+          <a href="" style="color: #009fe3; text-decoration: none;">Privacy Policy</a>
+        </p>
+      </div>
+    </div>
+  </body>
+</html>
+`;
+
+  await sendEmail(email, subject, html);
+};
 
 /**
  * Send email for forgot password request
@@ -367,4 +423,5 @@ export {
   sendLoginNotificationEmail,
   sendOtpEmail,
   sendPasswordResetSuccessful,
+  sendStaffInvitationEmail,
 };
