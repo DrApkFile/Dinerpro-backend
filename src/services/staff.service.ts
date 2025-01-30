@@ -38,6 +38,14 @@ class StaffService {
   }
 
   public async deleteStaff(staff_id: string): Promise<IStaff> {
+    const staff = await prisma.staff.findUnique({
+      where: { staff_id: staff_id },
+    });
+
+    if (!staff) {
+      throw new Error("The specified staff member does not exist.");
+    }
+
     return await prisma.staff.delete({
       where: { staff_id: staff_id },
     });
