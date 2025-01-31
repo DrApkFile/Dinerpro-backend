@@ -16,7 +16,6 @@ class DocumentController {
     next: NextFunction
   ): Promise<Response> => {
     try {
-      console.log("first");
       if (!req.params.patient_id) throw new BadRequestError(`Invalid request!`);
 
       const { skip, limit } = req.query;
@@ -24,7 +23,6 @@ class DocumentController {
       const offsetValue = skip ? Number(skip) : 0;
       const limitValue = limit ? Number(limit) : 20;
 
-      console.log(req.params.patient_id, "Patient ID");
       const documents = await this.service.getAllDocuments(
         req.params.patient_id,
         offsetValue,
