@@ -23,6 +23,8 @@ import {
   IOrder,
 } from "./inbounds.interface";
 
+import { IInvoice } from "./billing.interface";
+
 export {
   IProvider,
   IStaff,
@@ -43,4 +45,5 @@ export {
   IDocument,
   IMedicalHistory,
   INotes,
+  IInvoice,
 };

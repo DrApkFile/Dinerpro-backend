@@ -14,6 +14,7 @@ import {
   staffRouter,
   patientRouter,
   appointmentRouter,
+  billingRouter,
   // orderRouter,
   // reportRouter,
 } from "./routes";
@@ -56,6 +57,7 @@ export default async (app: Application) => {
 
   // app.use("/inbounds/dispensaryCounter", dispensaryCounterRoutes);
   app.use("/inbounds/prescriptions", prescriptionRoutes);
+  app.use("/billing", billingRouter);
 
   // app.use("/orders", orderRouter);
   // app.use("/reports", reportRouter);
@@ -63,7 +65,10 @@ export default async (app: Application) => {
 
   // Catch and handle all 404 errors
   app.all("*", function (req: Request, res: Response): Response {
-    return res.sendStatus(404);
+    return res.status(404).json({
+      status: "failed",
+      message: "The requested route was not found on this server.",
+    });
   });
 
   app.use(errHandler);
