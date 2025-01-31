@@ -24,6 +24,7 @@ import {
 } from "./inbounds.interface";
 
 import { IInvoice } from "./billing.interface";
+import { IPartner } from "./partner.interface";
 
 export {
   IProvider,
@@ -46,4 +47,5 @@ export {
   IMedicalHistory,
   INotes,
   IInvoice,
+  IPartner,
 };

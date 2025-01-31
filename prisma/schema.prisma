@@ -6,7 +6,7 @@ generator client {
 datasource db {
   provider = "postgresql"
   url      = env("DATABASE_URL")
-  schemas  = ["Provider", "Patient", "Inventory", "Employee", "Vendor", "User"]
+  schemas  = ["Provider", "Patient", "Inventory", "Employee", "Vendor", "User", "Partner"]
 }
 
 model Role {
@@ -69,8 +69,9 @@ model Provider {
   providerUsers    ProviderUsers[]
   StaffInvitations StaffInvitation[]
 
-  createdAt DateTime @default(now())
-  updatedAt DateTime @updatedAt
+  createdAt DateTime  @default(now())
+  updatedAt DateTime  @updatedAt
+  Partner   Partner[]
 
   @@schema("Provider")
 }
@@ -286,6 +287,27 @@ model Appointment {
   @@schema("Patient")
 }
 
+model Partner {
+  id                  String        @id @unique @default(cuid())
+  providerId          String
+  Provider            Provider      @relation(fields: [providerId], references: [id])
+  partnerName         String
+  partnerId           String
+  partnerType         String
+  partnerPhoneNumber  String
+  partnerEmail        String
+  contactPersonName   String
+  contactPersonNumber String
+  contactPersonEmail  String
+  status              PartnerStatus @default(active)
+  note                String?
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@schema("Partner")
+}
+
 model Prescription {
   prescription_id String @id @unique @default(cuid())
   medication      String
@@ -400,4 +422,11 @@ enum PatientStatus {
   inactive
 
   @@schema("Patient")
+}
+
+enum PartnerStatus {
+  active
+  inactive
+
+  @@schema("Partner")
 }

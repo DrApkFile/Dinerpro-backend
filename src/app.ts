@@ -15,6 +15,7 @@ import {
   patientRouter,
   appointmentRouter,
   billingRouter,
+  partnerRouter,
   // orderRouter,
   // reportRouter,
 } from "./routes";
@@ -58,6 +59,7 @@ export default async (app: Application) => {
   // app.use("/inbounds/dispensaryCounter", dispensaryCounterRoutes);
   app.use("/inbounds/prescriptions", prescriptionRoutes);
   app.use("/billing", billingRouter);
+  app.use("/partner", partnerRouter);
 
   // app.use("/orders", orderRouter);
   // app.use("/reports", reportRouter);
