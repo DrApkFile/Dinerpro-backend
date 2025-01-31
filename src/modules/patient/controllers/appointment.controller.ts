@@ -3,6 +3,7 @@ import { ProtectedRequest } from "../../../types";
 import { BadRequestError, NotFoundError } from "../../../exceptions";
 import AppointmentService from "../services/appointment.service";
 import { PatientService, ProviderService } from "../../../services";
+import { Prisma } from "@prisma/client";
 
 class AppointmentController {
   private provider: ProviderService;
@@ -139,7 +140,6 @@ class AppointmentController {
       next(error);
     }
   };
-
   createAppointment = async (
     req: ProtectedRequest,
     res: Response,
@@ -149,14 +149,34 @@ class AppointmentController {
       const provider = await this.provider.getProvider({
         user_id: req.user.id,
       });
-      let appointment;
+
+      if (!provider) {
+        return res.status(404).json({
+          status: "failed",
+          message: "Provider not found.",
+        });
+      }
+
+      const { start_date, start_time, end_date, end_time, ...rest } = req.body;
+
+      if (!start_date || !start_time || !end_date || !end_time) {
+        return res.status(400).json({
+          status: "failed",
+          message:
+            "Missing required fields. 'start_date', 'start_time', 'end_date', and 'end_time' are required.",
+        });
+      }
+
+      const startDateTime = new Date(
+        `${start_date}T${start_time}:00.000Z`
+      ).toISOString();
+      const endDateTime = new Date(
+        `${end_date}T${end_time}:00.000Z`
+      ).toISOString();
+
+      let appointment: any;
 
       if (!req.params.patient_id) {
-        const { start_date, start_time, end_date, end_time, ...rest } =
-          req.body;
-        const startDateTime = `${start_date}T${start_time}:00.000Z`;
-        const endDateTime = `${end_date}T${end_time}:00.000Z`;
-
         appointment = await this.service.createAppointment({
           ...rest,
           start_date: startDateTime,
@@ -167,12 +187,12 @@ class AppointmentController {
         const patient = await this.patient.getPatientById(
           req.params.patient_id
         );
-        if (!patient) throw new BadRequestError(`Invalid request!`);
-
-        const { start_date, start_time, end_date, end_time, ...rest } =
-          req.body;
-        const startDateTime = `${start_date}T${start_time}:00.000Z`;
-        const endDateTime = `${end_date}T${end_time}:00.000Z`;
+        if (!patient) {
+          return res.status(400).json({
+            status: "failed",
+            message: "Invalid patient ID provided.",
+          });
+        }
 
         appointment = await this.service.createAppointment({
           ...rest,
@@ -183,9 +203,29 @@ class AppointmentController {
         });
       }
 
-      return res.status(201).json({ status: "success", data: appointment });
+      return res.status(201).json({
+        status: "success",
+        message: "Appointment created successfully.",
+        data: appointment,
+      });
     } catch (error: any) {
-      next(error);
+      console.error("Error creating appointment:", error);
+
+      let statusCode = 500;
+      let errorMessage =
+        "An unexpected error occurred while creating the appointment.";
+
+      if (error instanceof Prisma.PrismaClientValidationError) {
+        statusCode = 400;
+        errorMessage =
+          "Invalid data format. Please check your request payload.";
+      }
+
+      return res.status(statusCode).json({
+        status: "failed",
+        message: errorMessage,
+        details: error.message,
+      });
     }
   };
 

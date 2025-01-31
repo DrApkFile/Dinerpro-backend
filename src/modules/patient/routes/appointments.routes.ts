@@ -34,7 +34,7 @@ appointmentRouter.get(
   appointmentController.getAppointmentForProvider
 );
 appointmentRouter.post(
-  "/",
+  "/:patient_id",
   validateReqBody(createAppointmentSchema),
   appointmentController.createAppointment
 );

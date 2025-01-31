@@ -203,11 +203,7 @@ export const createAppointmentSchema = Joi.object({
     .pattern(/^([01]\d|2[0-3]):([0-5]\d)$/)
     .required(),
   type: Joi.string().required(),
-  // status: Joi.string().required(),
   assigned_personnel: Joi.string().required(),
-  patient_id: Joi.string()
-    .pattern(/^c[a-z0-9]{24}$/)
-    .required(),
 });
 
 export const updateAppointmentSchema = Joi.object({
