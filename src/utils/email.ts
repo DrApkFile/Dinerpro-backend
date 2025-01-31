@@ -276,7 +276,7 @@ const sendStaffInvitationEmail = async (
           To accept the invitation, please click the link below:
         </p>
         <p style="font-size: 16px; line-height: 1.5;">
-          <a href="${invite_link}" style="color: #009fe3; text-decoration: none;">Accept Invitation</a>
+          <a href="${invite_link}" style="color: #009fe3; text-decoration: underline;">${invite_link}</a>
         </p>
         <p style="font-size: 16px; line-height: 1.5;">
           If you have any questions or need assistance, feel free to reach out to our support team at <a href="mailto:${supportEmail}" style="color: #009fe3;">${supportEmail}</a>.

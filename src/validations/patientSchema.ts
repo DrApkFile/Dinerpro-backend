@@ -130,25 +130,26 @@ export const fetchNoteSchema = Joi.object({
 });
 
 export const createNoteSchema = Joi.object({
-  title: Joi.string().min(1).max(20).required(),
-  chief_complaints: Joi.string().min(1).max(20).required(),
-  on_investigation: Joi.string().min(1).max(20).required(),
-  diagnosis: Joi.string().min(1).max(20).required(),
-  treatment: Joi.string().min(1).max(20).required(),
+  title: Joi.string().min(1).max(30).required(),
+  chief_complaints: Joi.string().min(1).max(30).required(),
+  on_investigation: Joi.string().min(1).max(30).required(),
+  diagnosis: Joi.string().min(1).max(30).required(),
+  treatment: Joi.string().min(1).max(30).required(),
   // patient_id: Joi.string().min(24).required(),
 });
 
 export const updateNoteSchema = Joi.object({
-  title: Joi.string().min(1).max(20).optional(),
-  chief_complaints: Joi.string().min(1).max(20).optional(),
-  on_investigation: Joi.string().min(1).max(20).optional(),
-  diagnosis: Joi.string().min(1).max(20).optional(),
-  treatment: Joi.string().min(1).max(20).optional(),
+  title: Joi.string().min(1).max(30).optional(),
+  chief_complaints: Joi.string().min(1).max(30).optional(),
+  on_investigation: Joi.string().min(1).max(30).optional(),
+  diagnosis: Joi.string().min(1).max(30).optional(),
+  treatment: Joi.string().min(1).max(30).optional(),
 });
 
 export const fetchAllDocumentsSchema = Joi.object({
   page: Joi.number().integer().min(1).optional(),
   pageSize: Joi.number().integer().min(1).max(100).optional(),
+  patient_id: Joi.string().min(1).max(100).optional(),
 });
 
 export const createDocumentSchema = Joi.object({
