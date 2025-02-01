@@ -264,15 +264,15 @@ model Invoice {
 }
 
 model Appointment {
-  appointment_id         String        @id @unique @default(cuid())
-  title                  String
-  description            String
-  responsible_department String
-  frequency              String
-  start_date             DateTime
-  end_date               DateTime
-  type                   String
-  status                 PatientStatus @default(active)
+  appointment_id          String                  @id @unique @default(cuid())
+  title                   String
+  description             String
+  responsible_departments ResponsibleDepartment[]
+  frequency               String
+  start_date              DateTime
+  end_date                DateTime
+  type                    String
+  status                  PatientStatus           @default(active)
 
   assigned_personnel String
   Staff              Staff?   @relation(fields: [assigned_personnel], references: [staff_id])
@@ -283,6 +283,16 @@ model Appointment {
 
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
+
+  @@schema("Patient")
+}
+
+model ResponsibleDepartment {
+  id             Int         @id @default(autoincrement())
+  status         Boolean
+  tag            String
+  appointment_id String
+  Appointment    Appointment @relation(fields: [appointment_id], references: [appointment_id])
 
   @@schema("Patient")
 }

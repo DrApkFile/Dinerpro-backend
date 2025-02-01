@@ -193,7 +193,7 @@ export const fetchAppointmentForPatientSchema = Joi.object({
 export const createAppointmentSchema = Joi.object({
   title: Joi.string().required(),
   description: Joi.string().required(),
-  responsible_department: Joi.string().required(),
+  responsible_department: Joi.array().required(),
   frequency: Joi.string().required(),
   start_date: Joi.string().required(),
   start_time: Joi.string()
@@ -210,7 +210,7 @@ export const createAppointmentSchema = Joi.object({
 export const updateAppointmentSchema = Joi.object({
   title: Joi.string().optional(),
   description: Joi.string().optional(),
-  responsible_department: Joi.string().optional(),
+  responsible_department: Joi.array().optional(),
   frequency: Joi.string().optional(),
   start_date: Joi.date().optional(),
   end_date: Joi.date().optional(),

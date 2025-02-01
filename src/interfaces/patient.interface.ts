@@ -33,7 +33,11 @@ export interface IAppointment {
   appointment_id?: string;
   title: string;
   description: string;
-  responsible_department: string;
+  responsible_department?: {
+    id?: number;
+    status: boolean;
+    tag: string;
+  }[];
   frequency: string;
   start_date: Date;
   end_date: Date;
