@@ -41,10 +41,6 @@ class ProviderService {
         },
       });
 
-      if (!provider) {
-        throw new Error("Provider not found");
-      }
-
       return provider;
     } catch (error) {
       throw new Error(`Failed to fetch provider: ${error.message}`);
