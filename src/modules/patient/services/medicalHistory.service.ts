@@ -25,11 +25,18 @@ class MedicalHistoryService {
   public async createMedicalHistory(
     data: IMedicalHistory
   ): Promise<IMedicalHistory> {
+    const patientExists = await prisma.patient.findUnique({
+      where: { patient_id: data.patient_id },
+    });
+
+    if (!patientExists) {
+      throw new Error(`Patient with ID ${data.patient_id} does not exist.`);
+    }
+
     return await prisma.medicalHistory.create({
       data,
     });
   }
-
   public async updateMedicalHistory(
     patient_id: string,
     medical_history_id: string,

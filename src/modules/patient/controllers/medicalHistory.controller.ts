@@ -50,6 +50,12 @@ class MedicalHistoryController {
 
       return res.status(201).json({ status: "success", data: medicalHistory });
     } catch (error: any) {
+      if (error.code === "P2003") {
+        return res.status(400).json({
+          status: "error",
+          message: `Invalid patient_id: ${req.params.patient_id}. Patient does not exist.`,
+        });
+      }
       next(error);
     }
   };
