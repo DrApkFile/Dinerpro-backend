@@ -12,25 +12,16 @@ IF %ERRORLEVEL% NEQ 0 (
 )
 powershell -command "Write-Host 'Prisma schema formatted successfully!' -ForegroundColor Green"
 
-REM Step 2: Run Prisma migration update
+REM Step 2: Run Prisma migration (apply migrations and generate Prisma Client)
 echo Running database migration...
-call npm run migration:update
+call npx prisma migrate dev --name init
 IF %ERRORLEVEL% NEQ 0 (
     powershell -command "Write-Host 'Database migration failed!' -ForegroundColor Red"
     exit /b 1
 )
-powershell -command "Write-Host 'Database migration completed successfully!' -ForegroundColor Green"
+powershell -command "Write-Host 'Database migration and Prisma Client generation completed successfully!' -ForegroundColor Green"
 
-REM Step 3: Generate Prisma Client
-echo Generating Prisma Client...
-call npm run migration:generate
-IF %ERRORLEVEL% NEQ 0 (
-    powershell -command "Write-Host 'Failed to generate Prisma Client!' -ForegroundColor Red"
-    exit /b 1
-)
-powershell -command "Write-Host 'Prisma Client generated successfully!' -ForegroundColor Green"
-
-REM Step 4: Seed the database
+REM Step 3: Seed the database
 echo Seeding the database...
 call npm run seed
 IF %ERRORLEVEL% NEQ 0 (
