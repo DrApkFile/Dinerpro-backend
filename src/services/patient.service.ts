@@ -10,7 +10,6 @@ class PatientService {
       skip,
       take: limit,
       include: {
-        Appointments: true,
         Documents: true,
         Invoice: true,
         MedicalHistory: true,
@@ -30,7 +29,6 @@ class PatientService {
       take: limit,
       where: filter,
       include: {
-        Appointments: true,
         Documents: true,
         Invoice: true,
         MedicalHistory: true,
@@ -44,7 +42,6 @@ class PatientService {
     return await prisma.patient.findFirst({
       where: filter,
       include: {
-        Appointments: true,
         Documents: true,
         Invoice: true,
         MedicalHistory: true,
@@ -58,7 +55,6 @@ class PatientService {
     return await prisma.patient.findUnique({
       where: { patient_id },
       include: {
-        Appointments: true,
         Documents: true,
         Invoice: true,
         MedicalHistory: true,
@@ -101,7 +97,6 @@ class PatientService {
         provider_id,
       },
       include: {
-        Appointments: true,
         Documents: true,
         Invoice: true,
         MedicalHistory: true,

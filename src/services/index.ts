@@ -3,8 +3,7 @@ import ProviderService from "./provider.service";
 import UserService from "./user.service";
 import PatientService from "./patient.service";
 import StaffService from "./staff.service";
-// import OrderService from "./order.service";
-// import ReportService from "./report.service";
+import AppointmentService from "./appointment.service";
 
 export {
   AuthService,
@@ -12,6 +11,5 @@ export {
   StaffService,
   UserService,
   PatientService,
-  // OrderService,
-  // ReportService,
+  AppointmentService,
 };

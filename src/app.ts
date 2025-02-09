@@ -13,59 +13,46 @@ import {
   healthRouter,
   staffRouter,
   patientRouter,
-  appointmentRouter,
   billingRouter,
   partnerRouter,
-  // orderRouter,
-  // reportRouter,
+  appointmentRouter,
 } from "./routes";
 
 import { inventoryRoutes, procurementRoutes } from "./modules/manager";
-import {
-  // dispensaryCounterRoutes,
-  prescriptionRoutes,
-} from "./modules/inbounds";
+import { prescriptionRoutes } from "./modules/inbounds";
 
 import { errHandler } from "./exceptions";
 
 export default async (app: Application) => {
-  // Log to console using morgan if app is in development
   if (process.env.ENV === "development") app.use(morgan("dev"));
 
   app.use(cors());
 
   app.use(helmet());
 
-  // Request body parser
   app.use(express.json());
   app.use(express.urlencoded({ extended: false }));
-  // Cookie parser
+
   app.use(cookieParser());
   app.use(compression());
 
-  // Application Routes
-  app.use("/", healthRouter); // Health check
+  app.use("/", healthRouter);
   app.use("/admin", adminRouter);
   app.use("/auth", authRouter);
   app.use("/user", userRouter);
   app.use("/provider", providerRouter);
   app.use("/staff", staffRouter);
   app.use("/patient", patientRouter);
-  app.use("/appointment", appointmentRouter);
 
   app.use("/manager/inventory", inventoryRoutes);
   app.use("/manager/procurements", procurementRoutes);
 
-  // app.use("/inbounds/dispensaryCounter", dispensaryCounterRoutes);
   app.use("/inbounds/prescriptions", prescriptionRoutes);
   app.use("/billing", billingRouter);
   app.use("/partner", partnerRouter);
 
-  // app.use("/orders", orderRouter);
-  // app.use("/reports", reportRouter);
-  // app.use("/settings", settingsRouter);
+  app.use("/appointment", appointmentRouter);
 
-  // Catch and handle all 404 errors
   app.all("*", function (req: Request, res: Response): Response {
     return res.status(404).json({
       status: "failed",

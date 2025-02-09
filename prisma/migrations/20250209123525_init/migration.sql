@@ -240,26 +240,6 @@ CREATE TABLE "Patient"."Invoice" (
 );
 
 -- CreateTable
-CREATE TABLE "Patient"."Appointment" (
-    "appointment_id" TEXT NOT NULL,
-    "title" TEXT NOT NULL,
-    "description" TEXT NOT NULL,
-    "responsible_department" TEXT NOT NULL,
-    "frequency" TEXT NOT NULL,
-    "start_date" TIMESTAMP(3) NOT NULL,
-    "end_date" TIMESTAMP(3) NOT NULL,
-    "type" TEXT NOT NULL,
-    "status" "Patient"."PatientStatus" NOT NULL DEFAULT 'active',
-    "assigned_personnel" TEXT NOT NULL,
-    "provider_id" TEXT NOT NULL,
-    "patient_id" TEXT NOT NULL,
-    "createdAt" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
-    "updatedAt" TIMESTAMP(3) NOT NULL,
-
-    CONSTRAINT "Appointment_pkey" PRIMARY KEY ("appointment_id")
-);
-
--- CreateTable
 CREATE TABLE "Partner"."Partner" (
     "id" TEXT NOT NULL,
     "providerId" TEXT NOT NULL,
@@ -390,9 +370,6 @@ CREATE UNIQUE INDEX "Documents_document_id_key" ON "Patient"."Documents"("docume
 CREATE UNIQUE INDEX "Invoice_invoice_id_key" ON "Patient"."Invoice"("invoice_id");
 
 -- CreateIndex
-CREATE UNIQUE INDEX "Appointment_appointment_id_key" ON "Patient"."Appointment"("appointment_id");
-
--- CreateIndex
 CREATE UNIQUE INDEX "Partner_id_key" ON "Partner"."Partner"("id");
 
 -- CreateIndex
@@ -457,15 +434,6 @@ ALTER TABLE "Patient"."Documents" ADD CONSTRAINT "Documents_patient_id_fkey" FOR
 
 -- AddForeignKey
 ALTER TABLE "Patient"."Invoice" ADD CONSTRAINT "Invoice_patient_id_fkey" FOREIGN KEY ("patient_id") REFERENCES "Patient"."Patient"("patient_id") ON DELETE RESTRICT ON UPDATE CASCADE;
-
--- AddForeignKey
-ALTER TABLE "Patient"."Appointment" ADD CONSTRAINT "Appointment_assigned_personnel_fkey" FOREIGN KEY ("assigned_personnel") REFERENCES "Provider"."Staff"("staff_id") ON DELETE RESTRICT ON UPDATE CASCADE;
-
--- AddForeignKey
-ALTER TABLE "Patient"."Appointment" ADD CONSTRAINT "Appointment_provider_id_fkey" FOREIGN KEY ("provider_id") REFERENCES "Provider"."Provider"("id") ON DELETE RESTRICT ON UPDATE CASCADE;
-
--- AddForeignKey
-ALTER TABLE "Patient"."Appointment" ADD CONSTRAINT "Appointment_patient_id_fkey" FOREIGN KEY ("patient_id") REFERENCES "Patient"."Patient"("patient_id") ON DELETE RESTRICT ON UPDATE CASCADE;
 
 -- AddForeignKey
 ALTER TABLE "Partner"."Partner" ADD CONSTRAINT "Partner_providerId_fkey" FOREIGN KEY ("providerId") REFERENCES "Provider"."Provider"("id") ON DELETE RESTRICT ON UPDATE CASCADE;

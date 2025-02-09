@@ -6,7 +6,7 @@ generator client {
 datasource db {
   provider = "postgresql"
   url      = env("DATABASE_URL")
-  schemas  = ["Provider", "Patient", "Inventory", "Employee", "Vendor", "User", "Partner"]
+  schemas  = ["Provider", "Patient", "Inventory", "Employee", "Vendor", "User", "Partner", "Appointment"]
 }
 
 model Role {
@@ -60,18 +60,18 @@ model Provider {
   user_id String
   User    User   @relation(fields: [user_id], references: [id])
 
-  Staffs       Staff[]
-  Patients     Patient[]
-  Appointments Appointment[]
-  Inventory    Inventory[]
-  Procurement  Procurement[]
+  Staffs      Staff[]
+  Patients    Patient[]
+  Inventory   Inventory[]
+  Procurement Procurement[]
 
   providerUsers    ProviderUsers[]
   StaffInvitations StaffInvitation[]
 
-  createdAt DateTime  @default(now())
-  updatedAt DateTime  @updatedAt
-  Partner   Partner[]
+  createdAt   DateTime      @default(now())
+  updatedAt   DateTime      @updatedAt
+  Partner     Partner[]
+  Appointment Appointment[]
 
   @@schema("Provider")
 }
@@ -114,12 +114,12 @@ model Staff {
   user_id     String   @unique
   User        User     @relation(fields: [user_id], references: [id])
 
-  Appointment Appointment[]
-  Attendance  Attendance[]
-  Leave       Leave[]
+  Attendance Attendance[]
+  Leave      Leave[]
 
-  createdAt DateTime @default(now())
-  updatedAt DateTime @updatedAt
+  createdAt   DateTime      @default(now())
+  updatedAt   DateTime      @updatedAt
+  Appointment Appointment[]
 
   @@schema("Provider")
 }
@@ -179,16 +179,16 @@ model Patient {
   provider_id String
   Provider    Provider @relation(fields: [provider_id], references: [id])
 
-  Appointments   Appointment[]
   Prescriptions  Prescription[]
   MedicalHistory MedicalHistory[]
   Notes          Notes[]
   Documents      Documents[]
   Invoice        Invoice[]
 
-  createdAt DateTime @default(now())
-  updatedAt DateTime @updatedAt
-  User      User[]
+  createdAt   DateTime      @default(now())
+  updatedAt   DateTime      @updatedAt
+  User        User[]
+  Appointment Appointment[]
 
   @@schema("Patient")
 }
@@ -259,40 +259,6 @@ model Invoice {
 
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
-
-  @@schema("Patient")
-}
-
-model Appointment {
-  appointment_id          String                  @id @unique @default(cuid())
-  title                   String
-  description             String
-  responsible_departments ResponsibleDepartment[]
-  frequency               String
-  start_date              DateTime
-  end_date                DateTime
-  type                    String
-  status                  PatientStatus           @default(active)
-
-  assigned_personnel String
-  Staff              Staff?   @relation(fields: [assigned_personnel], references: [staff_id])
-  provider_id        String
-  Provider           Provider @relation(fields: [provider_id], references: [id])
-  patient_id         String
-  Patient            Patient  @relation(fields: [patient_id], references: [patient_id])
-
-  createdAt DateTime @default(now())
-  updatedAt DateTime @updatedAt
-
-  @@schema("Patient")
-}
-
-model ResponsibleDepartment {
-  id             Int         @id @default(autoincrement())
-  status         Boolean
-  tag            String
-  appointment_id String
-  Appointment    Appointment @relation(fields: [appointment_id], references: [appointment_id])
 
   @@schema("Patient")
 }
@@ -375,6 +341,30 @@ model Procurement {
   updatedAt DateTime @updatedAt
 
   @@schema("Inventory")
+}
+
+model Appointment {
+  id                      String   @id @unique @default(cuid())
+  title                   String
+  description             String
+  frequency               String
+  start_date              DateTime
+  start_time              String
+  end_date                DateTime
+  end_time                String
+  type                    String
+  patient_id              String
+  staff_id                String
+  provider_id             String
+  responsible_departments Json
+  createdAt               DateTime @default(now())
+  updatedAt               DateTime @updatedAt
+
+  patient  Patient  @relation(fields: [patient_id], references: [patient_id])
+  staff    Staff    @relation(fields: [staff_id], references: [staff_id])
+  provider Provider @relation(fields: [provider_id], references: [id])
+
+  @@schema("Appointment")
 }
 
 enum ProviderType {

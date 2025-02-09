@@ -27,7 +27,6 @@ import {
   fetchAppointmentForPatientSchema,
 } from "../validations";
 import {
-  AppointmentController,
   DocumentController,
   MedicalHistoryController,
   NoteController,
@@ -37,7 +36,6 @@ const patientController = new PatientController();
 const medicalHistoryController = new MedicalHistoryController();
 const noteController = new NoteController();
 const documentController = new DocumentController();
-const appointmentController = new AppointmentController();
 
 const patientRouter = express.Router();
 
@@ -110,28 +108,6 @@ patientRouter.patch(
   "/:patient_id/document/:document_id",
   validateReqBody(updateDocumentSchema),
   documentController.updateDocument
-);
-
-// Appointment routes
-patientRouter.get(
-  "/:patient_id/appointment",
-  validateParams(fetchAppointmentsForPatientSchema),
-  appointmentController.getAppointmentsForPatient
-);
-patientRouter.get(
-  "/:patient_id/appointment/:appointment_id",
-  validateParams(fetchAppointmentForPatientSchema),
-  appointmentController.getAppointmentForPatient
-);
-patientRouter.post(
-  "/:patient_id/appointment",
-  validateReqBody(createAppointmentSchema),
-  appointmentController.createAppointment
-);
-patientRouter.patch(
-  "/:patient_id/appointment/:appointment_id",
-  validateReqBody(updateAppointmentSchema),
-  appointmentController.updateAppointment
 );
 
 export default patientRouter;

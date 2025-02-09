@@ -5,12 +5,9 @@ import userRouter from "./user.routes";
 import healthRouter from "./health.routes";
 import staffRouter from "./staff.routes";
 import patientRouter from "./patient.routes";
-import { appointmentRouter } from "../modules/patient/routes";
 import billingRouter from "./billing.routes";
 import partnerRouter from "./partner.routes";
-// import orderRouter from "./order.routes";
-// import reportRouter from "./report.routes";
-// import settingsRouter from "./settings.router";
+import appointmentRouter from "./appointment.routes";
 
 export {
   adminRouter,
@@ -20,9 +17,7 @@ export {
   healthRouter,
   staffRouter,
   patientRouter,
-  appointmentRouter,
   billingRouter,
   partnerRouter,
-  // orderRouter,
-  // reportRouter,
+  appointmentRouter,
 };

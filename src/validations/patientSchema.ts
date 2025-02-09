@@ -193,18 +193,26 @@ export const fetchAppointmentForPatientSchema = Joi.object({
 export const createAppointmentSchema = Joi.object({
   title: Joi.string().required(),
   description: Joi.string().required(),
-  responsible_department: Joi.array().required(),
+  responsible_departments: Joi.array()
+    .items(
+      Joi.object({
+        status: Joi.boolean().required(),
+        tag: Joi.string().required(),
+      })
+    )
+    .required(),
   frequency: Joi.string().required(),
-  start_date: Joi.string().required(),
+  start_date: Joi.date().iso().required(),
   start_time: Joi.string()
     .pattern(/^([01]\d|2[0-3]):([0-5]\d)$/)
     .required(),
-  end_date: Joi.string().required(),
+  end_date: Joi.date().iso().required(),
   end_time: Joi.string()
     .pattern(/^([01]\d|2[0-3]):([0-5]\d)$/)
     .required(),
-  type: Joi.string().required(),
-  assigned_personnel: Joi.string().required(),
+  type: Joi.string().valid("in-person", "virtual").required(),
+  patient_id: Joi.string().required(),
+  staff_id: Joi.string().required(),
 });
 
 export const updateAppointmentSchema = Joi.object({

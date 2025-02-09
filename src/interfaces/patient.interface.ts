@@ -19,35 +19,31 @@ export interface IPatient {
   insurance_number: string;
   blood_group: string;
   status: PatientStatus;
-  // appointments?: string[];
+
   documents?: IDocument[];
   medicalHistory?: IMedicalHistory[];
   notes?: INotes[];
-  // prescriptions?: IPrescriptions[];
-  // invoice?: string[];
-  // user_id: string;
+
   provider_id: string;
 }
 
 export interface IAppointment {
-  appointment_id?: string;
+  id: string;
   title: string;
   description: string;
-  responsible_department?: {
-    id?: number;
-    status: boolean;
-    tag: string;
-  }[];
   frequency: string;
   start_date: Date;
+  start_time: Date;
   end_date: Date;
+  end_time: Date;
   type: string;
-  status: PatientStatus;
-  assigned_personnel: string;
   patient_id: string;
+  staff_id: string;
   provider_id: string;
+  responsible_departments: Record<string, unknown>; // Accepts any object (as a Record)
+  createdAt: Date;
+  updatedAt: Date;
 }
-
 export interface IDocument {
   document_id: string;
   title: string;
