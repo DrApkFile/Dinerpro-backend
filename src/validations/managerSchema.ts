@@ -37,12 +37,14 @@ export const createProcurementSchema = Joi.object({
   dosageStrengthUnit: Joi.string().required(),
   quantity: Joi.number().required(),
   price: Joi.number().required(),
-  alert: Joi.boolean().required(),
-  alertQuantity: Joi.number().when("alert", {
-    is: true,
-    then: Joi.required(),
-    otherwise: Joi.optional(),
-  }),
+  alert: Joi.boolean().optional(),
+  alertQuantity: Joi.number()
+    .when("alert", {
+      is: true,
+      then: Joi.required(),
+      otherwise: Joi.optional(),
+    })
+    .optional(),
   quantityNumber: Joi.number().required(),
   quantityUnit: Joi.string().required(),
 });

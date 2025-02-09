@@ -5,12 +5,18 @@ class AppointmentService {
     return await prisma.appointment.findMany({
       skip,
       take: limit,
+      include: {
+        patient: true,
+      },
     });
   }
 
   public async getAppointmentById(id: string): Promise<any | null> {
     return await prisma.appointment.findUnique({
       where: { id },
+      include: {
+        patient: true,
+      },
     });
   }
 
@@ -18,7 +24,7 @@ class AppointmentService {
     return await prisma.appointment.create({
       data: {
         ...data,
-        responsible_departments: JSON.stringify(data.responsible_departments), // Store departments as a JSON string
+        responsible_departments: JSON.stringify(data.responsible_departments),
       },
     });
   }
@@ -60,6 +66,9 @@ class AppointmentService {
   public async getAppointmentsByProviderId(providerId: string): Promise<any[]> {
     return await prisma.appointment.findMany({
       where: { provider_id: providerId },
+      include: {
+        patient: true,
+      },
     });
   }
 }
