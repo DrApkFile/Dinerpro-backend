@@ -5,6 +5,7 @@ import StaffController from "./staff.controller";
 import PatientController from "./patient.controller";
 import BillingController from "./billing.controller";
 import AppointmentController from "./appointment.controller";
+import PrescriptionMainController from "./prescriptionMain.controller";
 
 export {
   AuthController,
@@ -14,4 +15,5 @@ export {
   PatientController,
   BillingController,
   AppointmentController,
+  PrescriptionMainController,
 };

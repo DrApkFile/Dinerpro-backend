@@ -4,6 +4,7 @@ import UserService from "./user.service";
 import PatientService from "./patient.service";
 import StaffService from "./staff.service";
 import AppointmentService from "./appointment.service";
+import PrescriptionMainService from "./prescriptionMain.service";
 
 export {
   AuthService,
@@ -12,4 +13,5 @@ export {
   UserService,
   PatientService,
   AppointmentService,
+  PrescriptionMainService,
 };

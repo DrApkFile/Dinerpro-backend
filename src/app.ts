@@ -16,6 +16,7 @@ import {
   billingRouter,
   partnerRouter,
   appointmentRouter,
+  prescriptionMainRouter,
 } from "./routes";
 
 import { inventoryRoutes, procurementRoutes } from "./modules/manager";
@@ -52,6 +53,8 @@ export default async (app: Application) => {
   app.use("/partner", partnerRouter);
 
   app.use("/appointment", appointmentRouter);
+
+  app.use("/prescriptionMain", prescriptionMainRouter);
 
   app.all("*", function (req: Request, res: Response): Response {
     return res.status(404).json({

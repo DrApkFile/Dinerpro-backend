@@ -226,3 +226,66 @@ export const updateAppointmentSchema = Joi.object({
   status: Joi.string().optional(),
   assigned_personnel: Joi.string().optional(),
 });
+
+export const prescriptionMainSchema = Joi.object({
+  patientId: Joi.string().required(),
+  chiefComplaints: Joi.string().required(),
+  onExamination: Joi.string().required(),
+  diagnosis: Joi.string().required(),
+
+  drugDetails: Joi.array()
+    .items(
+      Joi.object({
+        inventoryId: Joi.string().required(),
+        description: Joi.string().required(),
+        start_date: Joi.date().required(),
+        end_date: Joi.date().required(),
+        dosageStrengthNumber: Joi.number().required(),
+        intakeQuantity: Joi.number().required(),
+        intakeMeasurement: Joi.string().required(),
+        consumptionFrequency: Joi.string().required(),
+        mealTiming: Joi.string().required(),
+      })
+    )
+    .min(1)
+    .required(),
+
+  instructions: Joi.object({
+    availability: Joi.string().required(),
+    prescriptionExpireDate: Joi.date().required(),
+    numberOfPurchasesAllowed: Joi.number().optional(),
+  }).required(),
+
+  status: Joi.string().valid("pending", "active", "completed").required(),
+});
+
+export const updatePrescriptionMainSchema = Joi.object({
+  patientId: Joi.string().optional(),
+  chiefComplaints: Joi.string().optional(),
+  onExamination: Joi.string().optional(),
+  diagnosis: Joi.string().optional(),
+
+  drugDetails: Joi.array()
+    .items(
+      Joi.object({
+        inventoryId: Joi.string().optional(),
+        description: Joi.string().optional(),
+        start_date: Joi.date().optional(),
+        end_date: Joi.date().optional(),
+        dosageStrengthNumber: Joi.number().optional(),
+        intakeQuantity: Joi.number().optional(),
+        intakeMeasurement: Joi.string().optional(),
+        consumptionFrequency: Joi.string().optional(),
+        mealTiming: Joi.string().optional(),
+      })
+    )
+    .optional(),
+
+  instructions: Joi.object({
+    availability: Joi.string().optional(),
+    prescriptionExpireDate: Joi.date().optional(),
+    numberOfPurchasesAllowed: Joi.number().optional(),
+  }).optional(),
+
+  status: Joi.string().valid("pending", "active", "completed").optional(),
+});

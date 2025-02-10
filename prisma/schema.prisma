@@ -6,7 +6,7 @@ generator client {
 datasource db {
   provider = "postgresql"
   url      = env("DATABASE_URL")
-  schemas  = ["Provider", "Patient", "Inventory", "Employee", "Vendor", "User", "Partner", "Appointment"]
+  schemas  = ["Provider", "Patient", "Inventory", "Employee", "Vendor", "User", "Partner", "Appointment", "PrescriptionMain"]
 }
 
 model Role {
@@ -68,10 +68,11 @@ model Provider {
   providerUsers    ProviderUsers[]
   StaffInvitations StaffInvitation[]
 
-  createdAt   DateTime      @default(now())
-  updatedAt   DateTime      @updatedAt
-  Partner     Partner[]
-  Appointment Appointment[]
+  createdAt        DateTime           @default(now())
+  updatedAt        DateTime           @updatedAt
+  Partner          Partner[]
+  Appointment      Appointment[]
+  PrescriptionMain PrescriptionMain[]
 
   @@schema("Provider")
 }
@@ -185,10 +186,11 @@ model Patient {
   Documents      Documents[]
   Invoice        Invoice[]
 
-  createdAt   DateTime      @default(now())
-  updatedAt   DateTime      @updatedAt
-  User        User[]
-  Appointment Appointment[]
+  createdAt        DateTime           @default(now())
+  updatedAt        DateTime           @updatedAt
+  User             User[]
+  Appointment      Appointment[]
+  PrescriptionMain PrescriptionMain[]
 
   @@schema("Patient")
 }
@@ -365,6 +367,25 @@ model Appointment {
   provider Provider @relation(fields: [provider_id], references: [id])
 
   @@schema("Appointment")
+}
+
+model PrescriptionMain {
+  id              String   @id @unique @default(cuid())
+  providerId      String
+  patientId       String
+  chiefComplaints String
+  onExamination   String
+  diagnosis       String
+  drugDetails     Json
+  instructions    Json
+  status          String
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+
+  provider Provider @relation(fields: [providerId], references: [id])
+  patient  Patient  @relation(fields: [patientId], references: [patient_id])
+
+  @@schema("PrescriptionMain")
 }
 
 enum ProviderType {

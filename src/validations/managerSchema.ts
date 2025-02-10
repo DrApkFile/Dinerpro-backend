@@ -34,7 +34,7 @@ export const createProcurementSchema = Joi.object({
   category: Joi.string().required(),
   brand: Joi.string().required(),
   dosageStrengthNumber: Joi.number().required(),
-  dosageStrengthUnit: Joi.string().required(),
+  dosageStrengthUnit: Joi.string().optional(),
   quantity: Joi.number().required(),
   price: Joi.number().required(),
   alert: Joi.boolean().optional(),

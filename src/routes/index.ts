@@ -8,6 +8,7 @@ import patientRouter from "./patient.routes";
 import billingRouter from "./billing.routes";
 import partnerRouter from "./partner.routes";
 import appointmentRouter from "./appointment.routes";
+import prescriptionMainRouter from "./prescriptionMain.route";
 
 export {
   adminRouter,
@@ -20,4 +21,5 @@ export {
   billingRouter,
   partnerRouter,
   appointmentRouter,
+  prescriptionMainRouter,
 };
