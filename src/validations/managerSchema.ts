@@ -47,6 +47,7 @@ export const createProcurementSchema = Joi.object({
     .optional(),
   quantityNumber: Joi.number().required(),
   quantityUnit: Joi.string().required(),
+  sendMail: Joi.string().required(),
 });
 
 export const updateProcurementSchema = Joi.object({

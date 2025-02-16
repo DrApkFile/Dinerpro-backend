@@ -1,15 +1,12 @@
 import { Response, NextFunction } from "express";
-import {
-  BadRequestError,
-  ConflictError,
-  NotFoundError,
-} from "../../../exceptions";
+import { BadRequestError, NotFoundError } from "../../../exceptions";
 import { ProtectedRequest } from "../../../types";
 import ProcurementService from "./procurement.service";
 import InventoryService from "../inventory/inventory.service";
 import { ProviderService } from "../../../services";
 import { generateInventoryID } from "../../../utils";
 import { Prisma } from "@prisma/client";
+import { sendProcurementNoticeEmail } from "../../../utils/email";
 
 class ProcurementController {
   service: ProcurementService;
@@ -150,6 +147,7 @@ class ProcurementController {
         alertQuantity,
         quantityUnit,
         quantityNumber,
+        sendMail,
       } = req.body;
 
       const productExists = await this.inventory.whereOne({
@@ -165,6 +163,10 @@ class ProcurementController {
         });
 
       const newInventoryId = generateInventoryID(itemName);
+
+      if (sendMail) {
+        await sendProcurementNoticeEmail(sendMail, brand, newInventoryId);
+      }
 
       const product = await this.inventory.createProduct({
         provider_id: provider.id,
