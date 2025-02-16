@@ -1,4 +1,4 @@
-import { IProvider } from "../interfaces";
+import { IAppointment, IProvider } from "../interfaces";
 import { prisma } from "../database";
 
 class ProviderService {
@@ -44,6 +44,26 @@ class ProviderService {
       return provider;
     } catch (error) {
       throw new Error(`Failed to fetch provider: ${error.message}`);
+    }
+  }
+
+  public async getAppointmentsByPatientId(patientId: any): Promise<any[]> {
+    try {
+      const appointments = await prisma.appointment.findMany({
+        where: {
+          patient_id: patientId,
+        },
+        include: {
+          provider: true,
+          patient: true,
+        },
+      });
+
+      return appointments;
+    } catch (error) {
+      throw new Error(
+        `Failed to fetch appointments for the patient: ${error.message}`
+      );
     }
   }
 

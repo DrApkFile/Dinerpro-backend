@@ -1,5 +1,5 @@
 import express from "express";
-import { PatientController } from "../controllers";
+import { AppointmentController, PatientController } from "../controllers";
 import {
   validateJwt,
   validateReqBody,
@@ -36,6 +36,7 @@ const patientController = new PatientController();
 const medicalHistoryController = new MedicalHistoryController();
 const noteController = new NoteController();
 const documentController = new DocumentController();
+const appointmentController = new AppointmentController();
 
 const patientRouter = express.Router();
 
@@ -108,6 +109,12 @@ patientRouter.patch(
   "/:patient_id/document/:document_id",
   validateReqBody(updateDocumentSchema),
   documentController.updateDocument
+);
+
+/* APPOINTMENT ROUTE */
+patientRouter.get(
+  "/:patient_id/appointment",
+  appointmentController.getAppointmentsByPatientId
 );
 
 export default patientRouter;

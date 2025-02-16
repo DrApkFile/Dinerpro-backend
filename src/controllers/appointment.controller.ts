@@ -1,5 +1,10 @@
 import { NextFunction, Response } from "express";
-import { AppointmentService, ProviderService, StaffService } from "../services";
+import {
+  AppointmentService,
+  PatientService,
+  ProviderService,
+  StaffService,
+} from "../services";
 import { BadRequestError, NotFoundError } from "../exceptions";
 import { ProtectedRequest } from "../types";
 
@@ -7,11 +12,13 @@ class AppointmentController {
   private service: AppointmentService;
   private provider: ProviderService;
   private staff: StaffService;
+  private patient: PatientService;
 
   constructor() {
     this.service = new AppointmentService();
     this.provider = new ProviderService();
     this.staff = new StaffService();
+    this.patient = new PatientService();
   }
 
   public getAllAppointments = async (
@@ -179,6 +186,34 @@ class AppointmentController {
       return res.status(200).json({
         status: "success",
         message: "Appointments for the provider retrieved successfully.",
+        data: appointments,
+      });
+    } catch (err: any) {
+      next(err);
+    }
+  };
+
+  public getAppointmentsByPatientId = async (
+    req: ProtectedRequest,
+    res: Response,
+    next: NextFunction
+  ): Promise<Response> => {
+    try {
+      const { patient_id } = req.params;
+
+      const patient = await this.patient.getPatientById(patient_id);
+
+      console.log(patient, "Patient Id");
+
+      if (!patient) throw new NotFoundError("Patient not found.");
+
+      const appointments = await this.provider.getAppointmentsByPatientId(
+        patient.patient_id
+      );
+
+      return res.status(200).json({
+        status: "success",
+        message: "Appointments for the patient retrieved successfully.",
         data: appointments,
       });
     } catch (err: any) {
