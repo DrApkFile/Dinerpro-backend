@@ -59,11 +59,45 @@ class ProviderService {
         },
       });
 
-      return appointments;
+      return appointments.map(({ responsible_departments, ...rest }: any) => ({
+        ...rest,
+        responsible_departments: JSON.parse(responsible_departments || "[]"),
+      }));
     } catch (error) {
       throw new Error(
         `Failed to fetch appointments for the patient: ${error.message}`
       );
+    }
+  }
+
+  public async getAppointmentByPatientAndId(
+    patientId: string,
+    appointmentId: string
+  ): Promise<any | null> {
+    try {
+      const appointment: any = await prisma.appointment.findFirst({
+        where: {
+          id: appointmentId,
+          patient_id: patientId,
+        },
+        include: {
+          provider: true,
+          patient: true,
+        },
+      });
+
+      if (appointment) {
+        return {
+          ...appointment,
+          responsible_departments: JSON.parse(
+            appointment.responsible_departments || "[]"
+          ),
+        };
+      }
+
+      return null;
+    } catch (error) {
+      throw new Error(`Failed to fetch the appointment: ${error.message}`);
     }
   }
 

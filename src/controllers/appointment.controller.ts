@@ -203,8 +203,6 @@ class AppointmentController {
 
       const patient = await this.patient.getPatientById(patient_id);
 
-      console.log(patient, "Patient Id");
-
       if (!patient) throw new NotFoundError("Patient not found.");
 
       const appointments = await this.provider.getAppointmentsByPatientId(
@@ -215,6 +213,37 @@ class AppointmentController {
         status: "success",
         message: "Appointments for the patient retrieved successfully.",
         data: appointments,
+      });
+    } catch (err: any) {
+      next(err);
+    }
+  };
+
+  public getAppointmentByPatientAndId = async (
+    req: ProtectedRequest,
+    res: Response,
+    next: NextFunction
+  ): Promise<Response> => {
+    try {
+      const { patient_Id, appointment_Id } = req.params;
+
+      const patient = await this.patient.getPatientById(patient_Id);
+
+      if (!patient) throw new NotFoundError("Patient not found.");
+
+      const appointment = await this.provider.getAppointmentByPatientAndId(
+        patient.patient_id,
+        appointment_Id
+      );
+
+      if (!appointment) {
+        throw new NotFoundError("Appointment not found.");
+      }
+
+      return res.status(200).json({
+        status: "success",
+        message: "Appointment retrieved successfully.",
+        data: appointment,
       });
     } catch (err: any) {
       next(err);

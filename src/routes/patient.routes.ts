@@ -116,5 +116,9 @@ patientRouter.get(
   "/:patient_id/appointment",
   appointmentController.getAppointmentsByPatientId
 );
+patientRouter.get(
+  "/:patient_id/appointment/:appointment_id",
+  appointmentController.getAppointmentsByPatientId
+);
 
 export default patientRouter;
