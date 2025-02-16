@@ -73,6 +73,7 @@ model Provider {
   Partner          Partner[]
   Appointment      Appointment[]
   PrescriptionMain PrescriptionMain[]
+  Invoice          Invoice[]
 
   @@schema("Provider")
 }
@@ -255,6 +256,9 @@ model Invoice {
   department  String
   amount      String
   due_date    DateTime
+
+  provider_id String?
+  Provider    Provider? @relation(fields: [provider_id], references: [id])
 
   patient_id String
   Patient    Patient @relation(fields: [patient_id], references: [patient_id])

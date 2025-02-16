@@ -12,7 +12,21 @@ class PrescriptionMainService {
   }
 
   public async getPrescriptionsByProvider(providerId: string): Promise<any[]> {
-    return await prisma.prescriptionMain.findMany({ where: { providerId } });
+    const prescriptions = await prisma.prescriptionMain.findMany({
+      where: { providerId },
+      include: {
+        patient: true,
+      },
+    });
+
+    return prescriptions.map(
+      ({ drugDetails, instructions, patient, ...rest }: any) => ({
+        ...rest,
+        patient,
+        drugDetails: JSON.parse(drugDetails || "[]"),
+        instructions: JSON.parse(instructions || "{}"),
+      })
+    );
   }
 
   public async getPrescriptionById(id: string): Promise<any | null> {

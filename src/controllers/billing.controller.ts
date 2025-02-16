@@ -1,16 +1,18 @@
 import { NextFunction, Request, Response } from "express";
 import { BadRequestError, UnauthorizedError } from "../exceptions";
 import { ProtectedRequest } from "../types";
-import { PatientService } from "../services";
+import { PatientService, ProviderService } from "../services";
 import BillingService from "../services/billing.service";
 
 class BillingController {
   service: BillingService;
   private patient: PatientService;
+  private provider: ProviderService;
 
   constructor() {
     this.service = new BillingService();
     this.patient = new PatientService();
+    this.provider = new ProviderService();
   }
 
   getAllInvoices = async (
@@ -54,6 +56,11 @@ class BillingController {
     next: NextFunction
   ): Promise<Response> => {
     try {
+      const provider = await this.provider.getProvider({
+        user_id: req.user.id,
+      });
+      if (!provider) throw new BadRequestError("Invalid provider ID.");
+
       const { description, department, amount, due_date, patient_id } =
         req.body;
 
@@ -72,6 +79,7 @@ class BillingController {
         amount,
         due_date: new Date(due_date),
         patient_id,
+        provider_id: provider.id,
       });
 
       return res.status(201).json({ status: "success", data: invoice });

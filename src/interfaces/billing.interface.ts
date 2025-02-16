@@ -5,6 +5,7 @@ export interface IInvoice {
   amount: string;
   due_date: Date;
   patient_id: string;
+  provider_id?: String;
   createdAt?: Date;
   updatedAt?: Date;
 }
