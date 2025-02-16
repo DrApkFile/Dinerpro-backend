@@ -1,12 +1,8 @@
 import { BadRequestError } from "../exceptions";
 import { prisma } from "../database";
-import { IInvoice } from "../interfaces";
 
 class BillingService {
-  public async getAllInvoices(
-    skip: number,
-    limit: number
-  ): Promise<IInvoice[]> {
+  public async getAllInvoices(skip: number, limit: number): Promise<any[]> {
     const invoices = await prisma.invoice.findMany({
       skip,
       take: limit,
@@ -15,7 +11,7 @@ class BillingService {
     return invoices;
   }
 
-  public async getInvoiceById(invoice_id: string): Promise<IInvoice | null> {
+  public async getInvoiceById(invoice_id: string): Promise<any | null> {
     try {
       const invoice = await prisma.invoice.findUnique({
         where: { invoice_id },
@@ -28,15 +24,12 @@ class BillingService {
     }
   }
 
-  public async createInvoice(data: IInvoice): Promise<IInvoice> {
+  public async createInvoice(data: any): Promise<any> {
     const invoice = await prisma.invoice.create({ data });
     return invoice;
   }
 
-  public async updateInvoice(
-    invoice_id: string,
-    data: object
-  ): Promise<IInvoice> {
+  public async updateInvoice(invoice_id: string, data: object): Promise<any> {
     const invoice = await prisma.invoice.update({
       where: { invoice_id },
       data,
@@ -44,7 +37,7 @@ class BillingService {
     return invoice;
   }
 
-  public async deleteInvoice(invoice_id: string): Promise<IInvoice | null> {
+  public async deleteInvoice(invoice_id: string): Promise<any | null> {
     const invoice = await prisma.invoice.delete({
       where: { invoice_id },
     });
