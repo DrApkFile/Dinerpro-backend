@@ -98,16 +98,24 @@ class ProcurementController {
       });
       if (!provider) throw new BadRequestError(`Invalid id!`);
 
-      const { inventory_id } = req.body;
+      const { inventory_id, sendMail } = req.body;
       if (!inventory_id) throw new BadRequestError("No inventory id provided");
 
       const inventory = await this.inventory.whereOne({
         provider_id: provider.id,
         inventory_id: inventory_id,
       });
-      if (!inventory)
+      if (!inventory) {
         throw new NotFoundError("Inventory not found with provided ID");
+      }
 
+      if (sendMail) {
+        await sendProcurementNoticeEmail(
+          sendMail,
+          inventory.brand,
+          inventory.inventory_id
+        );
+      }
       const procurement = await this.service.createProcurement({
         provider_id: provider.id,
         itemName: inventory.itemName,

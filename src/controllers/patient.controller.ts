@@ -86,21 +86,36 @@ class PatientController {
         user_id: req.user.id,
       });
 
-      if (!provider) throw new BadRequestError(`Invalid request!`);
+      if (!provider)
+        return res
+          .status(400)
+          .json({ status: "failed", message: "Invalid request!" });
 
       const existingPatient = await this.service.getPatient({
         patient_fullname: `${req.user.first_name} ${req.user.last_name}`,
       });
-      if (existingPatient) throw new ConflictError(`Patient already exists!`);
+      if (existingPatient)
+        return res
+          .status(409)
+          .json({ status: "failed", message: "Patient already exists!" });
 
       const patient = await this.service.createPatient({
         provider_id: provider.id,
         ...req.body,
       });
 
-      return res.status(201).json({ status: "success", data: patient });
+      return res.status(201).json({
+        status: "success",
+        message: "Patient created successfully!",
+        data: patient,
+      });
     } catch (error: any) {
-      next(error);
+      console.error("Error creating patient:", error);
+
+      return res.status(500).json({
+        status: "failed",
+        message: error.message || "An unexpected error occurred",
+      });
     }
   };
 

@@ -138,21 +138,23 @@ class InventoryController {
   ): Promise<Response> => {
     try {
       const user = req.user.id;
-      const provider = await this.provider.getProvider({
-        user_id: user,
-      });
+      const provider = await this.provider.getProvider({ user_id: user });
       if (!provider) throw new NotFoundError(`Provider not found!`);
 
       const product_id = req.params.id;
       if (!product_id) throw new BadRequestError("No id provided");
 
+      const existingProduct = await this.service.getProductById(product_id);
+      if (!existingProduct) throw new NotFoundError("Product not found!");
+
+      console.log("Updating product with data:", req.body);
+
+      const { updatedAt, ...updateData } = req.body;
+
       const product = await this.service.updateProduct(
         provider.id,
         product_id,
-        {
-          ...req.body,
-          updatedAt: new Date(),
-        }
+        updateData
       );
 
       return res.status(200).json({ status: "success", data: product });

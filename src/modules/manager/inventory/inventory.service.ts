@@ -54,21 +54,28 @@ class InventoryService {
       },
     });
   }
-
   public async updateProduct(
     provider_id: string,
     id: string,
     data: object
   ): Promise<IInventory | null> {
-    const product = await prisma.inventory.update({
+    const product = await prisma.inventory.findUnique({
       where: {
-        provider_id,
         id,
+        provider_id,
       },
+    });
+
+    if (!product) {
+      throw new NotFoundError("Product not found!");
+    }
+
+    const updatedProduct = await prisma.inventory.update({
+      where: { id, provider_id },
       data,
     });
 
-    return product;
+    return updatedProduct;
   }
 
   public async deleteProduct(provider_id: string, id: string): Promise<void> {

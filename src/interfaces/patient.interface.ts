@@ -1,4 +1,3 @@
-// import { IPrescriptions } from "./inbounds.interface";
 import { PatientStatus } from "@prisma/client";
 
 export interface IPatient {
@@ -20,11 +19,31 @@ export interface IPatient {
   blood_group: string;
   status: PatientStatus;
 
+  emergencyContact?: any;
+
+  spouseDetails?: any;
+
+  customFields?: any;
+
   documents?: IDocument[];
   medicalHistory?: IMedicalHistory[];
   notes?: INotes[];
 
   provider_id: string;
+}
+
+export interface IEmergencyContact {
+  fullname: string;
+  relationship: string;
+  contact_number: string;
+  address?: string;
+}
+
+export interface ISpouseDetails {
+  fullname?: string;
+  contact_number?: string;
+  email?: string;
+  occupation?: string;
 }
 
 export interface IAppointment {
@@ -40,7 +59,7 @@ export interface IAppointment {
   patient_id: string;
   staff_id: string;
   provider_id: string;
-  responsible_departments: Record<string, unknown>; // Accepts any object (as a Record)
+  responsible_departments: Record<string, unknown>;
   createdAt: Date;
   updatedAt: Date;
 }

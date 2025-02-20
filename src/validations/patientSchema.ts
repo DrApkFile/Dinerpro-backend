@@ -1,36 +1,71 @@
 import Joi from "joi";
 
 export const createNewPatientSchema = Joi.object({
-  patient_fullname: Joi.string().required(),
-  patient_contact: Joi.string().required(),
-  gender: Joi.string().valid("male", "female").required(),
-  age: Joi.number().required(),
-  pulse: Joi.string().min(1).max(20).required(),
-  weight: Joi.string().min(1).max(7).required(),
-  height: Joi.string().min(1).max(7).required(),
-  systolic: Joi.string().min(1).max(10).required(),
-  diastolic: Joi.string().min(1).max(10).required(),
-  temperature: Joi.string().min(1).max(10).required(),
-  sugar_level: Joi.string().min(1).max(10),
-  insurance_provider: Joi.string().min(1).max(20),
-  insurance_number: Joi.string().min(1).max(20),
-  blood_group: Joi.string().min(1).max(20).optional(),
+  patient_fullname: Joi.string().trim().required(),
+  patient_contact: Joi.string().trim().required(),
+  gender: Joi.string().valid("male", "female", "other").required(),
+  age: Joi.number().integer().min(0).required(),
+
+  pulse: Joi.string().trim().min(1).max(20).required(),
+  weight: Joi.string().trim().min(1).max(7).required(),
+  height: Joi.string().trim().min(1).max(7).required(),
+  systolic: Joi.string().trim().min(1).max(10).required(),
+  diastolic: Joi.string().trim().min(1).max(10).required(),
+  temperature: Joi.string().trim().min(1).max(10).required(),
+  sugar_level: Joi.string().trim().min(1).max(10).optional(),
+
+  insurance_provider: Joi.string().trim().min(1).max(50).optional(),
+  insurance_number: Joi.string().trim().min(1).max(30).optional(),
+
+  blood_group: Joi.string()
+    .valid("A+", "A-", "B+", "B-", "O+", "O-", "AB+", "AB-")
+    .optional(),
   medicalHistory: Joi.array()
     .items(
       Joi.object({
         hospitalized: Joi.boolean().required(),
         doctors_care: Joi.boolean().required(),
         administered_medication: Joi.boolean().required(),
-        allergies: Joi.array().items(Joi.string()).required(),
-        hereditary_conditions: Joi.array().items(Joi.string()).required(),
+        allergies: Joi.array().items(Joi.string().trim()).default([]),
+        hereditary_conditions: Joi.array()
+          .items(Joi.string().trim())
+          .default([]),
         smoker: Joi.boolean().required(),
         drinker: Joi.boolean().required(),
-        pregnant: Joi.boolean().required(),
+        pregnant: Joi.boolean().optional(),
         weight_change: Joi.boolean().required(),
-        preExisiting_conditions: Joi.array().items(Joi.string()).required(),
+        preExisting_conditions: Joi.array()
+          .items(Joi.string().trim())
+          .default([]),
       })
     )
-    .optional(),
+    .optional()
+    .default([]),
+
+  emergencyContact: Joi.object({
+    name: Joi.string().trim().required(),
+    relationship: Joi.string().trim().required(),
+    phoneNumber: Joi.string().trim().required(),
+    emailAddress: Joi.string().trim().required(),
+  }).optional(),
+
+  spouseDetails: Joi.object({
+    name: Joi.string().trim().required(),
+    phoneNumber: Joi.string().trim().required(),
+    emailAddress: Joi.string().trim().email().required(),
+  }).optional(),
+
+  customFields: Joi.array()
+    .items(
+      Joi.object({
+        field_name: Joi.string().trim().required(),
+        field_value: Joi.alternatives()
+          .try(Joi.string(), Joi.number(), Joi.boolean())
+          .required(),
+      })
+    )
+    .optional()
+    .default([]),
 });
 
 export const fetchAllPatientsSchema = Joi.object({
@@ -135,7 +170,6 @@ export const createNoteSchema = Joi.object({
   on_investigation: Joi.string().min(1).max(30).required(),
   diagnosis: Joi.string().min(1).max(30).required(),
   treatment: Joi.string().min(1).max(30).required(),
-  // patient_id: Joi.string().min(24).required(),
 });
 
 export const updateNoteSchema = Joi.object({

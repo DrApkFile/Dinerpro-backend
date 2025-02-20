@@ -6,7 +6,7 @@ generator client {
 datasource db {
   provider = "postgresql"
   url      = env("DATABASE_URL")
-  schemas  = ["Provider", "Patient", "Inventory", "Employee", "Vendor", "User", "Partner", "Appointment", "PrescriptionMain"]
+  schemas  = ["Provider", "Patient", "Inventory", "Employee", "Vendor", "User", "Partner", "Appointment", "PrescriptionMain", "SpouseDetails"]
 }
 
 model Role {
@@ -193,8 +193,41 @@ model Patient {
   Appointment      Appointment[]
   PrescriptionMain PrescriptionMain[]
 
+  emergencyContactId String?           @unique
+  emergencyContact   EmergencyContact?
+
+  spouseDetailsId String?        @unique
+  spouseDetails   SpouseDetails?
+
+  customDetails Json? @default("{}")
+
   @@schema("Patient")
 }
+
+model EmergencyContact {
+  id           String  @id @unique @default(cuid())
+  name         String
+  relationship String
+  phoneNumber  String
+  emailAddress String?
+
+  patientId String  @unique
+  patient   Patient @relation(fields: [patientId], references: [patient_id])
+
+    @@schema("Patient")
+  }
+
+  model SpouseDetails {
+    id           String  @id @unique @default(cuid())
+    name         String
+    phoneNumber  String
+    emailAddress String?
+
+    patientId String  @unique
+    patient   Patient @relation(fields: [patientId], references: [patient_id])
+
+    @@schema("Patient")
+  }
 
 model MedicalHistory {
   medical_history_id      String   @id @unique @default(cuid())

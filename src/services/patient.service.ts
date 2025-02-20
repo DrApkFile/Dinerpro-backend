@@ -64,9 +64,60 @@ class PatientService {
     });
   }
 
-  public async createPatient(data: IPatient): Promise<IPatient> {
-    return await prisma.patient.create({
-      data,
+  public async createPatient(data: any): Promise<any> {
+    const createdPatient = await prisma.patient.create({
+      data: {
+        provider_id: data.provider_id,
+        patient_fullname: data.patient_fullname,
+        patient_contact: data.patient_contact,
+        gender: data.gender,
+        age: data.age,
+        pulse: data.pulse,
+        weight: data.weight,
+        height: data.height,
+        systolic: data.systolic,
+        diastolic: data.diastolic,
+        temperature: data.temperature,
+        sugar_level: data.sugar_level,
+        insurance_provider: data.insurance_provider,
+        insurance_number: data.insurance_number,
+        blood_group: data.blood_group,
+      },
+    });
+
+    if (data.emergencyContact) {
+      await prisma.emergencyContact.create({
+        data: {
+          ...data.emergencyContact,
+          patientId: createdPatient.patient_id,
+        },
+      });
+    }
+
+    if (data.spouseDetails) {
+      await prisma.spouseDetails.create({
+        data: {
+          ...data.spouseDetails,
+          patientId: createdPatient.patient_id,
+        },
+      });
+    }
+
+    if (data.medicalHistory?.length) {
+      await prisma.medicalHistory.createMany({
+        data: data.medicalHistory.map((history: any) => ({
+          ...history,
+          patientId: createdPatient.patient_id,
+        })),
+      });
+    }
+
+    return await prisma.patient.findUnique({
+      where: { patient_id: createdPatient.patient_id },
+      include: {
+        emergencyContact: true,
+        spouseDetails: true,
+      },
     });
   }
 
