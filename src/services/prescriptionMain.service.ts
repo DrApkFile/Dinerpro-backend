@@ -30,9 +30,23 @@ class PrescriptionMainService {
   }
 
   public async getPrescriptionById(id: string): Promise<any | null> {
-    return await prisma.prescriptionMain.findUnique({
+    const prescription = await prisma.prescriptionMain.findUnique({
       where: { id },
+      include: {
+        patient: true,
+      },
     });
+
+    if (!prescription) return null;
+
+    const { drugDetails, instructions, patient, ...rest }: any = prescription;
+
+    return {
+      ...rest,
+      patient,
+      drugDetails: JSON.parse(drugDetails || "[]"),
+      instructions: JSON.parse(instructions || "{}"),
+    };
   }
 
   public async updatePrescription(
