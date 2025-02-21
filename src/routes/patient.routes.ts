@@ -113,12 +113,22 @@ patientRouter.patch(
 
 /* APPOINTMENT ROUTE */
 patientRouter.get(
+  "/:patient_id/appointment/:appointment_id",
+  appointmentController.getAppointmentByPatientAndId
+);
+patientRouter.get(
   "/:patient_id/appointment",
   appointmentController.getAppointmentsByPatientId
 );
-patientRouter.get(
-  "/:patient_id/appointment/:appointment_id",
-  appointmentController.getAppointmentsByPatientId
+patientRouter.patch(
+  "/:patient_id/update-appointment/:id",
+  validateReqBody(updateAppointmentSchema),
+  appointmentController.updateAppointment
+);
+patientRouter.post(
+  "/create-appointment",
+  validateReqBody(createAppointmentSchema),
+  appointmentController.createAppointmentForPatient
 );
 
 export default patientRouter;

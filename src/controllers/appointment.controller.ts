@@ -123,6 +123,61 @@ class AppointmentController {
     }
   };
 
+  public createAppointmentForPatient = async (
+    req: ProtectedRequest,
+    res: Response,
+    next: NextFunction
+  ): Promise<Response> => {
+    try {
+      const {
+        title,
+        description,
+        responsible_departments,
+        frequency,
+        start_date,
+        start_time,
+        end_date,
+        end_time,
+        type,
+        staff_id,
+        patient_id,
+      } = req.body;
+
+      if (!patient_id) throw new BadRequestError("Patient ID is required");
+
+      const patient = await this.patient.getPatientById(patient_id);
+      if (!patient) throw new NotFoundError("Patient not found.");
+
+      const staff = await this.staff.getStaffById(staff_id);
+      if (!staff) throw new NotFoundError("Staff member not found.");
+
+      const provider_id = patient.provider_id;
+
+      const appointment = await this.service.createAppointment({
+        title,
+        description,
+        responsible_departments,
+        frequency,
+        start_date,
+        start_time,
+        end_date,
+        end_time,
+        type,
+        patient_id,
+        staff_id,
+        provider_id,
+      });
+
+      return res.status(201).json({
+        status: "success",
+        message: "Appointment created successfully.",
+        data: appointment,
+      });
+    } catch (err: any) {
+      next(err);
+    }
+  };
+
   public updateAppointment = async (
     req: ProtectedRequest,
     res: Response,
@@ -131,6 +186,10 @@ class AppointmentController {
     try {
       const appointmentId = req.params.id;
       const updatedData = req.body;
+
+      if (!appointmentId) {
+        throw new BadRequestError("Appointment ID is required");
+      }
 
       const updatedAppointment = await this.service.updateAppointment(
         appointmentId,
@@ -225,16 +284,23 @@ class AppointmentController {
     next: NextFunction
   ): Promise<Response> => {
     try {
-      const { patient_Id, appointment_Id } = req.params;
+      const { patient_id, appointment_id } = req.params;
 
-      const patient = await this.patient.getPatientById(patient_Id);
+      if (!patient_id || !appointment_id) {
+        throw new NotFoundError("Patient_id and Appointment_id Required");
+      }
+
+      const patient = await this.patient.getPatientById(patient_id);
 
       if (!patient) throw new NotFoundError("Patient not found.");
 
-      const appointment = await this.provider.getAppointmentByPatientAndId(
-        patient.patient_id,
-        appointment_Id
+      const appointmentId = await this.service.getAppointmentById(
+        appointment_id
       );
+
+      if (!appointmentId) throw new NotFoundError("Patient not found.");
+
+      const appointment = await this.service.getAppointmentById(appointment_id);
 
       if (!appointment) {
         throw new NotFoundError("Appointment not found.");
