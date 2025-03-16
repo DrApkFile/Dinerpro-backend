@@ -11,7 +11,7 @@ export interface IUser {
   phone_number?: string;
   date_of_birth?: Date;
   gender?: string;
-  // roles?: Role[];
+  roles?: Role[];
   patient_id?: string;
   staff_id?: string;
   refreshTokens?: string[];
