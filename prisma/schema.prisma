@@ -6,7 +6,7 @@ generator client {
 datasource db {
   provider = "postgresql"
   url      = env("DATABASE_URL")
-  schemas  = ["Provider", "Patient", "Inventory", "Employee", "Vendor", "User", "Partner", "Appointment", "PrescriptionMain", "SpouseDetails"]
+  schemas  = ["Provider", "Patient", "Inventory", "Employee", "Vendor", "User", "Partner", "Appointment", "PrescriptionMain", "SpouseDetails", "Client", "Prescription"]
 }
 
 model Role {
@@ -214,20 +214,20 @@ model EmergencyContact {
   patientId String  @unique
   patient   Patient @relation(fields: [patientId], references: [patient_id])
 
-    @@schema("Patient")
-  }
+  @@schema("Patient")
+}
 
-  model SpouseDetails {
-    id           String  @id @unique @default(cuid())
-    name         String
-    phoneNumber  String
-    emailAddress String?
+model SpouseDetails {
+  id           String  @id @unique @default(cuid())
+  name         String
+  phoneNumber  String
+  emailAddress String?
 
-    patientId String  @unique
-    patient   Patient @relation(fields: [patientId], references: [patient_id])
+  patientId String  @unique
+  patient   Patient @relation(fields: [patientId], references: [patient_id])
 
-    @@schema("Patient")
-  }
+  @@schema("Patient")
+}
 
 model MedicalHistory {
   medical_history_id      String   @id @unique @default(cuid())
@@ -324,17 +324,21 @@ model Partner {
 }
 
 model Prescription {
-  prescription_id String @id @unique @default(cuid())
-  medication      String
-  dosage          String
+  id              String   @id @unique @default(cuid())
+  date            String
+  uploadName      String
+  pharmacyName    String
+  dispensedStatus String
+  quotedStatus    String
+  amount          Float
+  accepted        Boolean
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
 
   patient_id String
   Patient    Patient @relation(fields: [patient_id], references: [patient_id])
 
-  createdAt DateTime @default(now())
-  updatedAt DateTime @updatedAt
-
-  @@schema("Patient")
+  @@schema("Prescription")
 }
 
 model Inventory {
@@ -423,6 +427,20 @@ model PrescriptionMain {
   patient  Patient  @relation(fields: [patientId], references: [patient_id])
 
   @@schema("PrescriptionMain")
+}
+
+model Client {
+  id            String   @id @default(cuid())
+  clientId      String   @unique
+  name          String
+  loyaltyLevel  String
+  purchaseCount Int
+  lifetimeValue String
+  status        String
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+
+  @@schema("Client")
 }
 
 enum ProviderType {

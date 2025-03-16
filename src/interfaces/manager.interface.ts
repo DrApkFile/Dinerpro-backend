@@ -1,9 +1,6 @@
-// import { Status } from "@prisma/client";
-
 export interface IInventory {
   id?: string;
   inventory_id: string;
-  provider_id: string;
   itemName: string;
   category: string;
   brand: string;
@@ -13,12 +10,19 @@ export interface IInventory {
   price: number;
   alert: boolean;
   alertQuantity?: number;
-  // status: Status
+  provider_id: string;
   createdAt?: Date;
   updatedAt?: Date;
 }
 
-export interface IClients {}
+export interface IClients {
+  clientId: string;
+  name: string;
+  loyaltyLevel: "Gold" | "Silver" | "Platinum";
+  purchaseCount: number;
+  lifetimeValue: string;
+  status: "Active" | "Inactive";
+}
 
 export interface IPayments {}
 

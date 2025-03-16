@@ -16,13 +16,18 @@ export interface IDispensaryCounter {
 
 export interface IMarketPlace {}
 
-export interface IPrescriptions {
-  prescription_id: string;
-  medication: string;
-  dosage: string;
-  patient_id: string;
+export interface IPrescription {
+  id: string;
+  date: string;
+  uploadName: string;
+  pharmacyName: string;
+  dispensedStatus: string;
+  quotedStatus: string;
+  amount: number;
+  accepted: boolean;
   createdAt?: Date;
   updatedAt?: Date;
+  Patient: string;
 }
 
 export interface IOrder {
@@ -46,3 +51,4 @@ export interface IOrder {
   // paymentMethod: PaymentMethod;
   // orderItem: OrderItem[];
 }
+

@@ -33,6 +33,11 @@ adminRouter.get("/providers", providerController.getAll);
 adminRouter.get("/staffs", staffController.getAll);
 adminRouter.get("/inventory", inventoryController.getAll);
 adminRouter.get("/procurements", procurementController.getAll);
+adminRouter.get("/procurements/:id", procurementController.getProcurementByID);
+adminRouter.post("/procurements", procurementController.createProcurement);
+adminRouter.post("/procurements/:inventory_id", procurementController.createProcurementByInventoryID);
+adminRouter.patch("/procurements/:id", procurementController.updateProcurement);
+adminRouter.delete("/procurements/:id", procurementController.deleteProcurement);
 adminRouter.get("/patients", patientController.getAll);
 
 export default adminRouter;

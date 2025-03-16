@@ -19,7 +19,7 @@ import {
 import {
   IMarketPlace,
   IDispensaryCounter,
-  IPrescriptions,
+  IPrescription,
   IOrder,
 } from "./inbounds.interface";
 
@@ -38,7 +38,7 @@ export {
   IProcurements,
   IMarketPlace,
   IDispensaryCounter,
-  IPrescriptions,
+  IPrescription,
   IOrder,
   IReport,
   IPatient,

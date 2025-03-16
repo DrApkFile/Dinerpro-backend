@@ -21,6 +21,7 @@ import {
 
 import { inventoryRoutes, procurementRoutes } from "./modules/manager";
 import { prescriptionRoutes } from "./modules/inbounds";
+import clientRouter from "./modules/manager/client/client.routes";
 
 import { errHandler } from "./exceptions";
 
@@ -47,6 +48,7 @@ export default async (app: Application) => {
 
   app.use("/manager/inventory", inventoryRoutes);
   app.use("/manager/procurements", procurementRoutes);
+  app.use("/manager/clients", clientRouter);
 
   app.use("/inbounds/prescriptions", prescriptionRoutes);
   app.use("/billing", billingRouter);

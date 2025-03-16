@@ -1,68 +1,48 @@
-import { IProcurements } from "../../../interfaces/manager.interface";
-import { prisma } from "../../../database";
+import { PrismaClient } from "@prisma/client";
 import { NotFoundError } from "../../../exceptions";
+import { IProcurements } from "../../../interfaces";
+
+const prisma = new PrismaClient();
 
 class ProcurementService {
-  public async getAllProcurements(
-    skip: number,
-    limit: number
-  ): Promise<IProcurements[]> {
-    return await prisma.procurement.findMany({
-      skip,
-      take: limit,
-    });
+  public async getAllProcurements(): Promise<IProcurements[]> {
+    return await prisma.procurement.findMany();
   }
 
-  public async getProcurementById(
-    provider_id: string,
-    id: string
-  ): Promise<IProcurements | null> {
-    const procurement = await prisma.procurement.findUnique({
-      where: {
-        id,
-        provider_id,
-      },
-    });
-    if (!procurement) throw new NotFoundError(`Procurement not found!`);
+  public async getProcurementsByProviderId(provider_id: string): Promise<IProcurements[]> {
+    return await prisma.procurement.findMany({ where: { provider_id } });
+  }
+
+  public async getProcurementById(id: string): Promise<IProcurements | null> {
+    const procurement = await prisma.procurement.findUnique({ where: { id } });
+    if (!procurement) throw new NotFoundError("Procurement not found");
     return procurement;
-  }
-
-  public async getProcurements(
-    skip: number,
-    limit: number,
-    filter: object
-  ): Promise<IProcurements[]> {
-    return await prisma.procurement.findMany({
-      skip,
-      take: limit,
-      where: filter,
-    });
-  }
-
-  public async getProcurement(filter: object): Promise<IProcurements | null> {
-    return await prisma.procurement.findFirst({
-      where: filter,
-    });
   }
 
   public async createProcurement(data: IProcurements): Promise<IProcurements> {
     return await prisma.procurement.create({
+      data: {
+        ...data,
+        createdAt: new Date(),
+      },
+    });
+  }
+
+  public async updateProcurement(id: string, data: Partial<IProcurements>): Promise<IProcurements> {
+    const procurement = await prisma.procurement.findUnique({ where: { id } });
+    if (!procurement) throw new NotFoundError("Procurement not found");
+
+    return await prisma.procurement.update({
+      where: { id },
       data,
     });
   }
 
-  public async updateProcurement(
-    provider_id: string,
-    id: string,
-    data: object
-  ): Promise<IProcurements> {
-    return await prisma.procurement.update({
-      where: {
-        provider_id,
-        id,
-      },
-      data,
-    });
+  public async deleteProcurement(id: string): Promise<void> {
+    const procurement = await prisma.procurement.findUnique({ where: { id } });
+    if (!procurement) throw new NotFoundError("Procurement not found");
+
+    await prisma.procurement.delete({ where: { id } });
   }
 }
 
