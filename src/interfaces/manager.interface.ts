@@ -20,7 +20,15 @@ export interface IInventory {
 
 export interface IClients {}
 
-export interface IPayments {}
+export interface IPayments {
+  id?: string;
+  orderId: string;
+  date: Date;
+  paymentId: string;
+  amount: string;
+  status: string;
+  type: string;
+}
 
 export interface IProcurements {
   id?: string;

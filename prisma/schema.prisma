@@ -6,7 +6,7 @@ generator client {
 datasource db {
   provider = "postgresql"
   url      = env("DATABASE_URL")
-  schemas  = ["Provider", "Patient", "Inventory", "Employee", "Vendor", "User", "Partner", "Appointment", "PrescriptionMain", "SpouseDetails"]
+  schemas  = ["Provider", "Patient", "Inventory", "Employee", "Vendor", "User", "Partner", "Appointment", "PrescriptionMain", "SpouseDetails", "Payment"]
 }
 
 model Role {
@@ -264,7 +264,7 @@ model Notes {
   Patient    Patient @relation(fields: [patient_id], references: [patient_id])
 
   createdAt DateTime @default(now())
-  updatedAt DateTime @updatedAt
+  updatedAt DateTime @default(now())
 
   @@schema("Patient")
 }
@@ -279,7 +279,7 @@ model Documents {
   Patient    Patient @relation(fields: [patient_id], references: [patient_id])
 
   createdAt DateTime @default(now())
-  updatedAt DateTime @updatedAt
+  updatedAt DateTime @default(now())
 
   @@schema("Patient")
 }
@@ -298,7 +298,7 @@ model Invoice {
   Patient    Patient @relation(fields: [patient_id], references: [patient_id])
 
   createdAt DateTime @default(now())
-  updatedAt DateTime @updatedAt
+  updatedAt DateTime @default(now())
 
   @@schema("Patient")
 }
@@ -319,7 +319,7 @@ model Partner {
   note                String?
 
   createdAt DateTime @default(now())
-  updatedAt DateTime @updatedAt
+  updatedAt DateTime @default(now())
 
   @@schema("Partner")
 }
@@ -333,7 +333,7 @@ model Prescription {
   Patient    Patient @relation(fields: [patient_id], references: [patient_id])
 
   createdAt DateTime @default(now())
-  updatedAt DateTime @updatedAt
+  updatedAt DateTime @default(now())
 
   @@schema("Patient")
 }
@@ -357,7 +357,7 @@ model Inventory {
   Provider    Provider @relation(fields: [provider_id], references: [id])
 
   createdAt   DateTime      @default(now())
-  updatedAt   DateTime      @updatedAt
+  updatedAt   DateTime      @default(now())
   Procurement Procurement[]
 
   @@unique([provider_id, itemName, brand])
@@ -378,7 +378,7 @@ model Procurement {
   Provider    Provider @relation(fields: [provider_id], references: [id])
 
   createdAt DateTime @default(now())
-  updatedAt DateTime @updatedAt
+  updatedAt DateTime @default(now())
 
   @@schema("Inventory")
 }
@@ -398,7 +398,7 @@ model Appointment {
   provider_id             String
   responsible_departments Json
   createdAt               DateTime @default(now())
-  updatedAt               DateTime @updatedAt
+  updatedAt               DateTime @default(now())
 
   patient  Patient  @relation(fields: [patient_id], references: [patient_id])
   staff    Staff    @relation(fields: [staff_id], references: [staff_id])
@@ -418,12 +418,26 @@ model PrescriptionMain {
   instructions    Json
   status          String
   createdAt       DateTime @default(now())
-  updatedAt       DateTime @updatedAt
+  updatedAt       DateTime @default(now())
 
   provider Provider @relation(fields: [providerId], references: [id])
   patient  Patient  @relation(fields: [patientId], references: [patient_id])
 
   @@schema("PrescriptionMain")
+}
+
+model Payment {
+  id        String   @id @default(uuid())
+  orderId   String
+  date      DateTime
+  paymentId String
+  amount    String
+  status    String
+  type      String
+  createdAt DateTime @default(now())
+  updatedAt DateTime @default(now())
+
+  @@schema("Payment")
 }
 
 enum ProviderType {
