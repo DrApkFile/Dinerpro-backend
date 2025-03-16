@@ -6,7 +6,7 @@ generator client {
 datasource db {
   provider = "postgresql"
   url      = env("DATABASE_URL")
-  schemas  = ["Provider", "Patient", "Inventory", "Employee", "Vendor", "User", "Partner", "Appointment", "PrescriptionMain", "SpouseDetails", "Client", "Prescription"]
+  schemas  = ["Provider", "Patient", "Inventory", "Employee", "Vendor", "User", "Partner", "Appointment", "PrescriptionMain", "SpouseDetails", "Client", "Prescription", "Customer"]
 }
 
 model Role {
@@ -339,6 +339,18 @@ model Prescription {
   Patient    Patient @relation(fields: [patient_id], references: [patient_id])
 
   @@schema("Prescription")
+}
+
+model Customer {
+  id        String   @id @unique @default(cuid())
+  name      String
+  subject   String
+  time      String
+  emailBody String
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+   @@schema("Customer")
 }
 
 model Inventory {

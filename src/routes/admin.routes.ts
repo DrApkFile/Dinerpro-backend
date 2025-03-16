@@ -9,12 +9,14 @@ import {
 import { createProviderSchema } from "../validations";
 import InventoryController from "../modules/manager/inventory/inventory.controller";
 import ProcurementController from "../modules/manager/procurements/procurement.controller";
+import CRMController from "../modules/crm/crm.controller";
 
 const providerController = new ProviderController();
 const userController = new UserController();
 const staffController = new StaffController();
 const inventoryController = new InventoryController();
 const procurementController = new ProcurementController();
+const crmController = new CRMController();
 const patientController = new PatientController();
 
 const adminRouter = express.Router();
@@ -39,5 +41,11 @@ adminRouter.post("/procurements/:inventory_id", procurementController.createProc
 adminRouter.patch("/procurements/:id", procurementController.updateProcurement);
 adminRouter.delete("/procurements/:id", procurementController.deleteProcurement);
 adminRouter.get("/patients", patientController.getAll);
+
+// CRM Endpoints for managing customers
+adminRouter.post("/customers", crmController.createCustomer);
+adminRouter.get("/customers", crmController.getAllCustomers);
+adminRouter.patch("/customers/:id", crmController.updateCustomer);
+adminRouter.delete("/customers/:id", crmController.deleteCustomer);
 
 export default adminRouter;

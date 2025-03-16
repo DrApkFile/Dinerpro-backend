@@ -49,3 +49,14 @@ export {
   IInvoice,
   IPartner,
 };
+
+export interface ICustomer {
+  id?: string;
+  name: string;
+  subject: string;
+  time: string;
+  emailBody: string;
+  createdAt?: Date;
+  updatedAt?: Date;
+}
+
