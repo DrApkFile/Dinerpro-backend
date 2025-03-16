@@ -28,10 +28,11 @@ model User {
   last_name         String
   email             String    @unique
   password          String
+  role              UserRole  @default(PATIENT)
   address           String?
   phone_number      String?
-  date_of_birth     DateTime  @db.Date
-  gender            String
+  date_of_birth     DateTime?  @db.Date
+  gender            String?
   refreshTokens     String[]
   roles             Role[]    @relation("UserRoles")
   resetToken        String?
@@ -487,4 +488,11 @@ enum PartnerStatus {
   inactive
 
   @@schema("Partner")
+}
+
+enum UserRole {
+  CORPORATE_ORGANIZATION
+  PATIENT
+
+  @@schema("User")
 }

@@ -50,7 +50,7 @@ class UserService {
     const user = await prisma.user.create({
       data: {
         ...data,
-        roles: {},
+        // roles: {},
         providers: {},
       },
     });

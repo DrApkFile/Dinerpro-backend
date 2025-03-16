@@ -1,7 +1,7 @@
 import { Request } from "express";
 import { IProvider, IUser, Role } from "./interfaces";
 
-export type TokenData = { id: string; roles: Role[] };
+export type TokenData = { id: string };
 
 export interface ProtectedRequest extends Request {
   user: IUser;

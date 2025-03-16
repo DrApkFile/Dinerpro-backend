@@ -6,7 +6,8 @@ const userController = new UserController();
 const staffController = new StaffController();
 
 const userRouter = express.Router();
-userRouter.use(validateJwt(), checkRole(["user"]));
+// userRouter.use(validateJwt(), checkRole(["user"]));
+userRouter.use(validateJwt());
 
 userRouter.get("/me", userController.getMe);
 userRouter.get("/:id", userController.getUserById);
