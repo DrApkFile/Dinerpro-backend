@@ -6,7 +6,7 @@ generator client {
 datasource db {
   provider = "postgresql"
   url      = env("DATABASE_URL")
-  schemas  = ["Provider", "Patient", "Inventory", "Employee", "Vendor", "User", "Partner", "Appointment", "PrescriptionMain", "SpouseDetails", "Client", "Prescription", "Customer", "Payment"]
+  schemas  = ["Provider", "Patient", "Inventory", "Employee", "Vendor", "User", "Partner", "Appointment", "PrescriptionMain", "SpouseDetails", "Client", "Prescription", "Customer", "Payment", "DispensaryCounter"]
 }
 
 model Role {
@@ -468,6 +468,23 @@ model Payment {
   updatedAt DateTime @default(now())
 
   @@schema("Payment")
+}
+
+model DispensaryCounter {
+  id            String    @id @default(cuid())
+  inventoryId   String
+  pharmacyId    String
+  itemName      String?
+  category      String?
+  brand         String?
+  dosageStrengthNumber  Int?
+  dosageStrengthUnit    String?
+  quantity      Int?
+  price         Int?
+  picture       String?
+  available     Boolean
+
+  @@schema("DispensaryCounter")
 }
 
 enum ProviderType {

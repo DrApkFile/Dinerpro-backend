@@ -12,7 +12,7 @@ declare module "express-serve-static-core" {
 
 export const authMiddleware = async (
   req: Request,
-  res: Response,
+  _: Response,
   next: NextFunction
 ) => {
   try {
@@ -22,7 +22,8 @@ export const authMiddleware = async (
     }
 
     const token = authHeader.split(" ")[1];
-    const decoded: any = jwt.verify(token, process.env.JWT_SECRET!);
+    const secret = process.env.ACCESS_TOKEN_SECRET;
+    const decoded: any = jwt.verify(token, secret);
 
     const user = await prisma.user.findUnique({
       where: { id: decoded.id },

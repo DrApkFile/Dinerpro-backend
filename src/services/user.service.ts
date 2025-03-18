@@ -23,7 +23,7 @@ class UserService {
         where: {
           id,
         },
-        include: { roles: true, providers: true },
+        // include: { roles: true, providers: true },
       });
 
       if (user) {
