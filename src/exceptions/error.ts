@@ -48,7 +48,7 @@ class NotFoundError extends AppError {
 
 //401
 class UnauthorizedError extends AppError {
-  constructor(message = "Not authprized") {
+  constructor(message = "Not authorized") {
     super(STATUS_CODES.UN_AUTHORISED, message, true);
   }
 }

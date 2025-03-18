@@ -27,12 +27,13 @@ export const registerSchema = Joi.object({
   last_name: Joi.string().required(),
   email: Joi.string().email().required(),
   password: Joi.string().required().min(8),
-  address: Joi.string().optional(),
-  phone_number: Joi.string().optional(),
-  date_of_birth: Joi.date().required(),
-  gender: Joi.string()
-    .valid(...gender)
-    .required(),
+  role: Joi.string().required(),
+  // address: Joi.string().optional(),
+  // phone_number: Joi.string().optional(),
+  // date_of_birth: Joi.date().required(),
+  // gender: Joi.string()
+  //   .valid(...gender)
+  //   .required(),
 });
 
 export const loginSchema = Joi.object({

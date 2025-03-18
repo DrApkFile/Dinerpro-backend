@@ -41,7 +41,7 @@ class AuthService {
     accessToken: string;
     refreshToken: string;
   } {
-    const data: TokenData = { id: resource.id, roles: resource.roles };
+    const data: TokenData = { id: resource.id };
 
     const accessToken = signJWT(data, ACCESS_TOKEN_SECRET, ACCESS_TOKEN_EXPIRY);
     const refreshToken = signJWT(
@@ -65,7 +65,7 @@ class AuthService {
 
     if (!resource) throw new NotFoundError(`No user found`);
 
-    const data: TokenData = { id: resource.id, roles: resource.roles };
+    const data: TokenData = { id: resource.id };
 
     const accessToken = signJWT(data, ACCESS_TOKEN_SECRET, ACCESS_TOKEN_EXPIRY);
     return { accessToken };
@@ -118,7 +118,8 @@ class AuthService {
         firstName: user.first_name,
         lastName: user.last_name,
         email: user.email,
-        role: user.roles.map((role: { name: string }) => role.name),
+        // role: user.roles.map((role: { name: string }) => role.name),
+        role: user.role
       },
       accessToken,
       refreshToken,
@@ -130,10 +131,11 @@ class AuthService {
     last_name: string,
     email: string,
     password: string,
-    address: string,
-    phone_number: string,
-    date_of_birth: Date,
-    gender: string
+    role: string
+    // address: string,
+    // phone_number: string,
+    // date_of_birth: Date,
+    // gender: string
   ): Promise<IUser> {
     const existingUser = await this.user.getUser({ email });
     if (existingUser)
@@ -146,13 +148,14 @@ class AuthService {
       last_name,
       email,
       password: hashedPassword,
-      address,
-      phone_number,
-      date_of_birth,
-      gender,
+      role,
+      // address,
+      // phone_number,
+      // date_of_birth,
+      // gender,
     });
 
-    assignRole(user.id, "user");
+    // assignRole(user.id, "user");
     return user;
   }
 
