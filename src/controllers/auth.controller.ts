@@ -20,10 +20,11 @@ class AuthController {
         last_name,
         email,
         password,
-        address,
-        phone_number,
-        date_of_birth,
-        gender,
+        role,
+        // address,
+        // phone_number,
+        // date_of_birth,
+        // gender,
       } = req.body;
 
       const user = await this.service.signup(
@@ -31,10 +32,11 @@ class AuthController {
         last_name,
         email,
         password,
-        address,
-        phone_number,
-        date_of_birth,
-        gender
+        role
+        // address,
+        // phone_number,
+        // date_of_birth,
+        // gender
       );
 
       return res.status(201).json({

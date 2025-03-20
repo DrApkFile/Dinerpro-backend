@@ -17,10 +17,11 @@ import {
   partnerRouter,
   appointmentRouter,
   prescriptionMainRouter,
+  paymentRouter,
 } from "./routes";
 
 import { inventoryRoutes, procurementRoutes } from "./modules/manager";
-import { prescriptionRoutes } from "./modules/inbounds";
+import { prescriptionRoutes, dispensaryCounterRoutes } from "./modules/inbounds";
 import clientRouter from "./modules/manager/client/client.routes";
 import crmRouter from "./routes/crm.routes"; // Import the CRM routes
 
@@ -50,7 +51,7 @@ export default async (app: Application) => {
   app.use("/manager/inventory", inventoryRoutes);
   app.use("/manager/procurements", procurementRoutes);
   app.use("/manager/clients", clientRouter);
-
+  app.use('/manager/dispensary', dispensaryCounterRoutes)
   app.use("/inbounds/prescriptions", prescriptionRoutes);
   app.use("/billing", billingRouter);
   app.use("/partner", partnerRouter);
@@ -58,7 +59,6 @@ export default async (app: Application) => {
   app.use("/appointment", appointmentRouter);
 
   app.use("/prescriptionMain", prescriptionMainRouter);
-  app.use("/crm", crmRouter);
 
   app.all("*", function (req: Request, res: Response): Response {
     return res.status(404).json({

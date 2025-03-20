@@ -1,6 +1,7 @@
 import { BadRequestError } from "../exceptions";
 import { prisma } from "../database";
 import { IUser } from "../interfaces";
+import { UserRole } from "@prisma/client";
 
 class UserService {
   private removeSensitiveFields(user: any) {
@@ -22,7 +23,7 @@ class UserService {
         where: {
           id,
         },
-        include: { roles: true, providers: true },
+        // include: { roles: true, providers: true },
       });
 
       if (user) {
@@ -50,8 +51,9 @@ class UserService {
     const user = await prisma.user.create({
       data: {
         ...data,
-        roles: {},
-        providers: {},
+        roles: { connect: data.roles },
+        providers: { connect: data.providers },
+        role: data.role as UserRole,
       },
     });
     return this.removeSensitiveFields(user);

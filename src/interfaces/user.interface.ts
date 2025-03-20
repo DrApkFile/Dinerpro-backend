@@ -6,10 +6,11 @@ export interface IUser {
   last_name: string;
   email: string;
   password: string;
-  address: string;
-  phone_number: string;
-  date_of_birth: Date;
-  gender: string;
+  role?: string;
+  address?: string;
+  phone_number?: string;
+  date_of_birth?: Date;
+  gender?: string;
   roles?: Role[];
   patient_id?: string;
   staff_id?: string;
