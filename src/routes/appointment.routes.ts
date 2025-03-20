@@ -10,7 +10,7 @@ const appointmentController = new AppointmentController();
 
 const appointmentRouter = express.Router();
 
-appointmentRouter.use(validateJwt(), checkRole(["provider", "admin"]));
+appointmentRouter.use(validateJwt, checkRole);
 
 appointmentRouter.post(
   "/",
