@@ -6,7 +6,7 @@ import InventoryController from "./inventory.controller";
 const inventoryController = new InventoryController();
 
 const inventoryRouter = express.Router();
-inventoryRouter.use(validateJwt(), checkRole(["provider"]));
+inventoryRouter.use(validateJwt, checkRole);
 
 inventoryRouter.get("/", inventoryController.getAll);
 inventoryRouter.get("/:id", inventoryController.getItem);

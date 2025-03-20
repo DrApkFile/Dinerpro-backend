@@ -9,7 +9,7 @@ import {
 const prescriptionMainRouter = Router();
 const prescriptionMainController = new PrescriptionMainController();
 
-prescriptionMainRouter.use(validateJwt(), checkRole(["provider", "admin"]));
+prescriptionMainRouter.use(validateJwt, checkRole);
 
 prescriptionMainRouter.get(
   "/me",

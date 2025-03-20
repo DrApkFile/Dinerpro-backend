@@ -21,7 +21,7 @@ const patientController = new PatientController();
 
 const adminRouter = express.Router();
 
-adminRouter.use(validateJwt(), checkRole(["admin"]));
+adminRouter.use(validateJwt, checkRole);
 
 adminRouter.post(
   "/provider",

@@ -5,7 +5,7 @@ import { BillingController } from "../controllers";
 const billingController = new BillingController();
 const billingRouter = express.Router();
 
-billingRouter.use(validateJwt(), checkRole(["admin", "user"]));
+billingRouter.use(validateJwt, checkRole);
 
 billingRouter.get("/get-all-invoices", billingController.getAllInvoices);
 billingRouter.get("/get-invoice/:invoice_id", billingController.getInvoiceById);

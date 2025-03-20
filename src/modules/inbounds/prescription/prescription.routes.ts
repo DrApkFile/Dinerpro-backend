@@ -6,7 +6,7 @@ import PrescriptionController from "./prescription.controller";
 const prescriptionController = new PrescriptionController();
 
 const prescriptionRouter = express.Router();
-prescriptionRouter.use(validateJwt(), checkRole(["provider"]));
+prescriptionRouter.use(validateJwt, checkRole);
 
 prescriptionRouter.get("/", prescriptionController.getAll);
 prescriptionRouter.get("/:id", prescriptionController.getPrescription);

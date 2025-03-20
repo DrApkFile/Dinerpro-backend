@@ -17,7 +17,7 @@ const staffController = new StaffController();
 const userController = new UserController();
 
 const providerRouter = express.Router();
-providerRouter.use(validateJwt(), checkRole(["provider", "admin"]));
+providerRouter.use(validateJwt, checkRole);
 
 // Provider specific routes
 providerRouter.get("/me", userController.getMe);

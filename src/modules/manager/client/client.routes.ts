@@ -6,7 +6,7 @@ import ClientController from "./client.controller";
 const clientController = new ClientController();
 
 const clientRouter = express.Router();
-clientRouter.use(validateJwt(), checkRole(["provider"]));
+clientRouter.use(validateJwt, checkRole);
 
 clientRouter.get("/", clientController.getAll);
 clientRouter.get("/:id", clientController.getClient);

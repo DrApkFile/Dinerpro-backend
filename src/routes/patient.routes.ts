@@ -1,19 +1,19 @@
 import express from "express";
-import { AppointmentController, PatientController } from "../controllers";
-import {
+import { validateJwt, checkRole } from "../middleware";m "../controllers";
+import { BillingController } from "../controllers";
   validateJwt,
-  validateReqBody,
-  checkRole,
+const billingController = new BillingController();
+const billingRouter = express.Router();
   checkProviderType,
-  validateParams,
+billingRouter.use(validateJwt, checkRole);
 } from "../middleware";
-import {
-  createNewPatientSchema,
-  updatePatientSchema,
-  fetchAllMedicalHistorySchema,
-  createMedicalHistorySchema,
+billingRouter.get("/get-all-invoices", billingController.getAllInvoices);
+billingRouter.get("/get-invoice/:invoice_id", billingController.getInvoiceById);
+billingRouter.post("/create-invoice", billingController.createInvoice);
+billingRouter.patch("/:invoice_id", billingController.updateInvoice);
+billingRouter.delete("/:invoice_id", billingController.deleteInvoice);
   updateMedicalHistorySchema,
-  fetchAllNotesSchema,
+export default billingRouter;
   createNoteSchema,
   updateNoteSchema,
   fetchAllDocumentsSchema,
@@ -40,11 +40,7 @@ const appointmentController = new AppointmentController();
 
 const patientRouter = express.Router();
 
-patientRouter.use(
-  validateJwt(),
-  checkRole(["provider", "admin"]),
-  checkProviderType("hospital")
-);
+patientRouter.use(validateJwt, checkRole, checkProviderType);
 
 // Patient specific routes
 patientRouter.get("/me", patientController.getMyPatients);

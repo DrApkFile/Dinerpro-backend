@@ -6,7 +6,7 @@ const staffController = new StaffController();
 
 const staffRouter = express.Router();
 
-staffRouter.use(validateJwt(), checkRole(["staff"]));
+staffRouter.use(validateJwt, checkRole);
 
 // staffRouter.get("/:id", staffController.getStaffById);
 staffRouter.patch("/:id", staffController.updateStaff);
