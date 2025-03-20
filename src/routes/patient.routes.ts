@@ -1,19 +1,13 @@
 import express from "express";
-import { validateJwt, checkRole } from "../middleware";m "../controllers";
-import { BillingController } from "../controllers";
-  validateJwt,
-const billingController = new BillingController();
-const billingRouter = express.Router();
-  checkProviderType,
-billingRouter.use(validateJwt, checkRole);
-} from "../middleware";
-billingRouter.get("/get-all-invoices", billingController.getAllInvoices);
-billingRouter.get("/get-invoice/:invoice_id", billingController.getInvoiceById);
-billingRouter.post("/create-invoice", billingController.createInvoice);
-billingRouter.patch("/:invoice_id", billingController.updateInvoice);
-billingRouter.delete("/:invoice_id", billingController.deleteInvoice);
+import { validateJwt, checkRole, validateReqBody, checkProviderType, validateParams } from "../middleware";
+import { PatientController, AppointmentController } from "../controllers";
+import {
+  createNewPatientSchema,
+  updatePatientSchema,
+  fetchAllMedicalHistorySchema,
+  createMedicalHistorySchema,
   updateMedicalHistorySchema,
-export default billingRouter;
+  fetchAllNotesSchema,
   createNoteSchema,
   updateNoteSchema,
   fetchAllDocumentsSchema,
@@ -56,10 +50,10 @@ patientRouter.patch(
   patientController.updatePatient
 );
 
-// Medical history  routes
+// Medical history routes
 patientRouter.get(
   "/:patient_id/medical-history",
-  // validateParams(fetchAllMedicalHistorySchema),
+  validateParams(fetchAllMedicalHistorySchema),
   medicalHistoryController.getMedicalHistory
 );
 patientRouter.post(
@@ -69,14 +63,14 @@ patientRouter.post(
 );
 patientRouter.patch(
   "/:patient_id/medical-history/:medical_history_id",
-  // validateReqBody(updateMedicalHistorySchema),
+  validateReqBody(updateMedicalHistorySchema),
   medicalHistoryController.updateMedicalHistory
 );
 
 // Note routes
 patientRouter.get(
   "/:patient_id/note",
-  // validateParams(fetchAllNotesSchema),
+  validateParams(fetchAllNotesSchema),
   noteController.getNotes
 );
 patientRouter.post(
@@ -86,7 +80,7 @@ patientRouter.post(
 );
 patientRouter.patch(
   "/:patient_id/note/:note_id",
-  // validateReqBody(updateNoteSchema),
+  validateReqBody(updateNoteSchema),
   noteController.updateNote
 );
 
@@ -107,7 +101,7 @@ patientRouter.patch(
   documentController.updateDocument
 );
 
-/* APPOINTMENT ROUTE */
+// Appointment routes
 patientRouter.get(
   "/:patient_id/appointment/:appointment_id",
   appointmentController.getAppointmentByPatientAndId
